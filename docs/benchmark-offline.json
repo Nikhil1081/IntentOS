@@ -1,0 +1,1825 @@
+[
+ {
+  "prompt": "Organize my Downloads folder by file type.",
+  "group": "organize",
+  "held_out": false,
+  "passed": true,
+  "status": "COMPLETED",
+  "error": null,
+  "tools": [
+   "files.organize"
+  ],
+  "planner": "offline",
+  "ms": 27
+ },
+ {
+  "prompt": "tidy up downloads",
+  "group": "organize",
+  "held_out": false,
+  "passed": true,
+  "status": "COMPLETED",
+  "error": null,
+  "tools": [
+   "files.organize"
+  ],
+  "planner": "offline",
+  "ms": 21
+ },
+ {
+  "prompt": "Please sort the files in my Downloads folder by type",
+  "group": "organize",
+  "held_out": false,
+  "passed": true,
+  "status": "COMPLETED",
+  "error": null,
+  "tools": [
+   "files.organize"
+  ],
+  "planner": "offline",
+  "ms": 18
+ },
+ {
+  "prompt": "Clean up my Downloads folder",
+  "group": "organize",
+  "held_out": false,
+  "passed": true,
+  "status": "COMPLETED",
+  "error": null,
+  "tools": [
+   "files.organize"
+  ],
+  "planner": "offline",
+  "ms": 18
+ },
+ {
+  "prompt": "Organise Downloads by date",
+  "group": "organize",
+  "held_out": false,
+  "passed": true,
+  "status": "COMPLETED",
+  "error": null,
+  "tools": [
+   "files.organize"
+  ],
+  "planner": "offline",
+  "ms": 18
+ },
+ {
+  "prompt": "organize downloads by extension",
+  "group": "organize",
+  "held_out": false,
+  "passed": true,
+  "status": "COMPLETED",
+  "error": null,
+  "tools": [
+   "files.organize"
+  ],
+  "planner": "offline",
+  "ms": 20
+ },
+ {
+  "prompt": "Can you group the files in Downloads into folders by category?",
+  "group": "organize",
+  "held_out": false,
+  "passed": true,
+  "status": "COMPLETED",
+  "error": null,
+  "tools": [
+   "files.organize"
+  ],
+  "planner": "offline",
+  "ms": 20
+ },
+ {
+  "prompt": "could you put everything in my downloads folder into folders based on what kind of file it is",
+  "group": "organize",
+  "held_out": false,
+  "passed": true,
+  "status": "COMPLETED",
+  "error": null,
+  "tools": [
+   "files.organize"
+  ],
+  "planner": "offline",
+  "ms": 22
+ },
+ {
+  "prompt": "Find all PDFs related to my final-year project.",
+  "group": "find",
+  "held_out": false,
+  "passed": true,
+  "status": "COMPLETED",
+  "error": null,
+  "tools": [
+   "files.search"
+  ],
+  "planner": "offline",
+  "ms": 64
+ },
+ {
+  "prompt": "find pdfs in Documents",
+  "group": "find",
+  "held_out": false,
+  "passed": true,
+  "status": "COMPLETED",
+  "error": null,
+  "tools": [
+   "files.search"
+  ],
+  "planner": "offline",
+  "ms": 13
+ },
+ {
+  "prompt": "Show me all images in Downloads",
+  "group": "find",
+  "held_out": false,
+  "passed": true,
+  "status": "COMPLETED",
+  "error": null,
+  "tools": [
+   "files.search"
+  ],
+  "planner": "offline",
+  "ms": 9
+ },
+ {
+  "prompt": "find .tmp files in Downloads",
+  "group": "find",
+  "held_out": false,
+  "passed": true,
+  "status": "COMPLETED",
+  "error": null,
+  "tools": [
+   "files.search"
+  ],
+  "planner": "offline",
+  "ms": 10
+ },
+ {
+  "prompt": "Find files larger than 1 MB in Downloads",
+  "group": "find",
+  "held_out": false,
+  "passed": true,
+  "status": "COMPLETED",
+  "error": null,
+  "tools": [
+   "files.search"
+  ],
+  "planner": "offline",
+  "ms": 9
+ },
+ {
+  "prompt": "find spreadsheets in downloads",
+  "group": "find",
+  "held_out": false,
+  "passed": true,
+  "status": "COMPLETED",
+  "error": null,
+  "tools": [
+   "files.search"
+  ],
+  "planner": "offline",
+  "ms": 11
+ },
+ {
+  "prompt": "find my resume",
+  "group": "find",
+  "held_out": false,
+  "passed": true,
+  "status": "COMPLETED",
+  "error": null,
+  "tools": [
+   "files.search"
+  ],
+  "planner": "offline",
+  "ms": 11
+ },
+ {
+  "prompt": "Find documents mentioning lentils in Documents",
+  "group": "find",
+  "held_out": false,
+  "passed": true,
+  "status": "COMPLETED",
+  "error": null,
+  "tools": [
+   "files.search"
+  ],
+  "planner": "offline",
+  "ms": 17
+ },
+ {
+  "prompt": "list videos in Downloads",
+  "group": "find",
+  "held_out": false,
+  "passed": true,
+  "status": "COMPLETED",
+  "error": null,
+  "tools": [
+   "files.search"
+  ],
+  "planner": "offline",
+  "ms": 11
+ },
+ {
+  "prompt": "find files in Downloads modified in the last 7 days",
+  "group": "find",
+  "held_out": false,
+  "passed": true,
+  "status": "COMPLETED",
+  "error": null,
+  "tools": [
+   "files.search"
+  ],
+  "planner": "offline",
+  "ms": 12
+ },
+ {
+  "prompt": "where is invoice_march.pdf",
+  "group": "find",
+  "held_out": false,
+  "passed": true,
+  "status": "COMPLETED",
+  "error": null,
+  "tools": [
+   "files.search"
+  ],
+  "planner": "offline",
+  "ms": 10
+ },
+ {
+  "prompt": "Locate PDFs containing budget in Documents",
+  "group": "find",
+  "held_out": false,
+  "passed": true,
+  "status": "COMPLETED",
+  "error": null,
+  "tools": [
+   "files.search"
+  ],
+  "planner": "offline",
+  "ms": 19
+ },
+ {
+  "prompt": "find the largest files in Downloads",
+  "group": "find",
+  "held_out": false,
+  "passed": true,
+  "status": "COMPLETED",
+  "error": null,
+  "tools": [
+   "files.search"
+  ],
+  "planner": "offline",
+  "ms": 10
+ },
+ {
+  "prompt": "look for text files about scheduling in Documents",
+  "group": "find",
+  "held_out": false,
+  "passed": true,
+  "status": "COMPLETED",
+  "error": null,
+  "tools": [
+   "files.search"
+  ],
+  "planner": "offline",
+  "ms": 10
+ },
+ {
+  "prompt": "which PDFs do I have about irrigation?",
+  "group": "find",
+  "held_out": false,
+  "passed": true,
+  "status": "COMPLETED",
+  "error": null,
+  "tools": [
+   "files.search"
+  ],
+  "planner": "offline",
+  "ms": 77
+ },
+ {
+  "prompt": "pull up every photo I downloaded",
+  "group": "find",
+  "held_out": false,
+  "passed": true,
+  "status": "COMPLETED",
+  "error": null,
+  "tools": [
+   "files.search"
+  ],
+  "planner": "offline",
+  "ms": 12
+ },
+ {
+  "prompt": "show pictures in Downloads from the last week",
+  "group": "find",
+  "held_out": false,
+  "passed": true,
+  "status": "COMPLETED",
+  "error": null,
+  "tools": [
+   "files.search"
+  ],
+  "planner": "offline",
+  "ms": 10
+ },
+ {
+  "prompt": "Find duplicate files in Downloads",
+  "group": "duplicates",
+  "held_out": false,
+  "passed": true,
+  "status": "COMPLETED",
+  "error": null,
+  "tools": [
+   "files.find_duplicates"
+  ],
+  "planner": "offline",
+  "ms": 10
+ },
+ {
+  "prompt": "delete duplicates in Downloads",
+  "group": "duplicates",
+  "held_out": false,
+  "passed": true,
+  "status": "COMPLETED",
+  "error": null,
+  "tools": [
+   "files.find_duplicates",
+   "files.trash"
+  ],
+  "planner": "offline",
+  "ms": 18
+ },
+ {
+  "prompt": "how big is my Downloads folder?",
+  "group": "duplicates",
+  "held_out": false,
+  "passed": true,
+  "status": "COMPLETED",
+  "error": null,
+  "tools": [
+   "files.folder_stats"
+  ],
+  "planner": "offline",
+  "ms": 10
+ },
+ {
+  "prompt": "what is taking up space in Downloads",
+  "group": "duplicates",
+  "held_out": false,
+  "passed": true,
+  "status": "COMPLETED",
+  "error": null,
+  "tools": [
+   "files.folder_stats"
+  ],
+  "planner": "offline",
+  "ms": 11
+ },
+ {
+  "prompt": "do I have any duplicate files in Downloads?",
+  "group": "duplicates",
+  "held_out": false,
+  "passed": true,
+  "status": "COMPLETED",
+  "error": null,
+  "tools": [
+   "files.find_duplicates"
+  ],
+  "planner": "offline",
+  "ms": 10
+ },
+ {
+  "prompt": "Move all PDFs from Downloads to Documents",
+  "group": "change",
+  "held_out": false,
+  "passed": true,
+  "status": "COMPLETED",
+  "error": null,
+  "tools": [
+   "files.search",
+   "files.move"
+  ],
+  "planner": "offline",
+  "ms": 14
+ },
+ {
+  "prompt": "move images from Downloads to Documents/Photos",
+  "group": "change",
+  "held_out": false,
+  "passed": true,
+  "status": "COMPLETED",
+  "error": null,
+  "tools": [
+   "files.search",
+   "files.move"
+  ],
+  "planner": "offline",
+  "ms": 17
+ },
+ {
+  "prompt": "Copy the csv files from Downloads to Documents/Marks",
+  "group": "change",
+  "held_out": false,
+  "passed": true,
+  "status": "COMPLETED",
+  "error": null,
+  "tools": [
+   "files.search",
+   "files.copy"
+  ],
+  "planner": "offline",
+  "ms": 18
+ },
+ {
+  "prompt": "Delete all .tmp files in Downloads",
+  "group": "change",
+  "held_out": false,
+  "passed": true,
+  "status": "COMPLETED",
+  "error": null,
+  "tools": [
+   "files.search",
+   "files.trash"
+  ],
+  "planner": "offline",
+  "ms": 15
+ },
+ {
+  "prompt": "Remove installers from Downloads",
+  "group": "change",
+  "held_out": false,
+  "passed": true,
+  "status": "COMPLETED",
+  "error": null,
+  "tools": [
+   "files.search",
+   "files.trash"
+  ],
+  "planner": "offline",
+  "ms": 18
+ },
+ {
+  "prompt": "rename meeting.txt to standup.txt in Documents",
+  "group": "change",
+  "held_out": false,
+  "passed": true,
+  "status": "COMPLETED",
+  "error": null,
+  "tools": [
+   "files.search",
+   "files.rename"
+  ],
+  "planner": "offline",
+  "ms": 15
+ },
+ {
+  "prompt": "Create a folder called Internships in Documents",
+  "group": "change",
+  "held_out": false,
+  "passed": true,
+  "status": "COMPLETED",
+  "error": null,
+  "tools": [
+   "files.create_folder"
+  ],
+  "planner": "offline",
+  "ms": 11
+ },
+ {
+  "prompt": "make a new folder named Semester 8",
+  "group": "change",
+  "held_out": false,
+  "passed": true,
+  "status": "COMPLETED",
+  "error": null,
+  "tools": [
+   "files.create_folder"
+  ],
+  "planner": "offline",
+  "ms": 13
+ },
+ {
+  "prompt": "zip my Downloads folder as downloads-backup",
+  "group": "change",
+  "held_out": false,
+  "passed": true,
+  "status": "COMPLETED",
+  "error": null,
+  "tools": [
+   "files.archive"
+  ],
+  "planner": "offline",
+  "ms": 18
+ },
+ {
+  "prompt": "Compress the PDFs in Documents into papers",
+  "group": "change",
+  "held_out": false,
+  "passed": true,
+  "status": "COMPLETED",
+  "error": null,
+  "tools": [
+   "files.search",
+   "files.archive"
+  ],
+  "planner": "offline",
+  "ms": 18
+ },
+ {
+  "prompt": "Find all images in Downloads and move them to Documents/Photos",
+  "group": "change",
+  "held_out": false,
+  "passed": true,
+  "status": "COMPLETED",
+  "error": null,
+  "tools": [
+   "files.search",
+   "files.move"
+  ],
+  "planner": "offline",
+  "ms": 19
+ },
+ {
+  "prompt": "find csv files in Downloads, then copy them to Documents/Data",
+  "group": "change",
+  "held_out": false,
+  "passed": true,
+  "status": "COMPLETED",
+  "error": null,
+  "tools": [
+   "files.search",
+   "files.copy"
+  ],
+  "planner": "offline",
+  "ms": 18
+ },
+ {
+  "prompt": "Create a folder called Media in Documents and move videos from Downloads to Documents/Media",
+  "group": "change",
+  "held_out": false,
+  "passed": true,
+  "status": "COMPLETED",
+  "error": null,
+  "tools": [
+   "files.create_folder",
+   "files.search",
+   "files.move"
+  ],
+  "planner": "offline",
+  "ms": 24
+ },
+ {
+  "prompt": "move files larger than 1 MB from Downloads to Documents/Large",
+  "group": "change",
+  "held_out": false,
+  "passed": true,
+  "status": "COMPLETED",
+  "error": null,
+  "tools": [
+   "files.search",
+   "files.move"
+  ],
+  "planner": "offline",
+  "ms": 16
+ },
+ {
+  "prompt": "get rid of the tmp files in downloads",
+  "group": "change",
+  "held_out": false,
+  "passed": true,
+  "status": "COMPLETED",
+  "error": null,
+  "tools": [
+   "files.search",
+   "files.trash"
+  ],
+  "planner": "offline",
+  "ms": 16
+ },
+ {
+  "prompt": "shift my downloaded pdfs over to Documents",
+  "group": "change",
+  "held_out": false,
+  "passed": true,
+  "status": "COMPLETED",
+  "error": null,
+  "tools": [
+   "files.search",
+   "files.move"
+  ],
+  "planner": "offline",
+  "ms": 14
+ },
+ {
+  "prompt": "move setup.exe from Downloads to Documents/Installers",
+  "group": "change",
+  "held_out": false,
+  "passed": true,
+  "status": "COMPLETED",
+  "error": null,
+  "tools": [
+   "files.search",
+   "files.move"
+  ],
+  "planner": "offline",
+  "ms": 15
+ },
+ {
+  "prompt": "trash the old zip files in Downloads",
+  "group": "change",
+  "held_out": false,
+  "passed": true,
+  "status": "FAILED",
+  "error": "Say exactly which files you mean, for example “older than 30 days” or “larger than 100 MB”.",
+  "tools": [],
+  "planner": null,
+  "ms": 4
+ },
+ {
+  "prompt": "delete zip files older than 30 days in Downloads",
+  "group": "change",
+  "held_out": false,
+  "passed": true,
+  "status": "COMPLETED",
+  "error": null,
+  "tools": [
+   "files.search",
+   "files.trash"
+  ],
+  "planner": "offline",
+  "ms": 14
+ },
+ {
+  "prompt": "Create a summary of three selected documents.",
+  "group": "documents",
+  "held_out": false,
+  "passed": true,
+  "status": "COMPLETED",
+  "error": null,
+  "tools": [
+   "documents.summarize"
+  ],
+  "planner": "offline",
+  "ms": 17
+ },
+ {
+  "prompt": "summarize meeting.txt in Documents",
+  "group": "documents",
+  "held_out": false,
+  "passed": true,
+  "status": "COMPLETED",
+  "error": null,
+  "tools": [
+   "files.search",
+   "documents.summarize"
+  ],
+  "planner": "offline",
+  "ms": 14
+ },
+ {
+  "prompt": "Summarize the PDFs about irrigation in Documents",
+  "group": "documents",
+  "held_out": false,
+  "passed": true,
+  "status": "COMPLETED",
+  "error": null,
+  "tools": [
+   "files.search",
+   "documents.summarize"
+  ],
+  "planner": "offline",
+  "ms": 25
+ },
+ {
+  "prompt": "Summarize the attached document and save it as a note called Standup",
+  "group": "documents",
+  "held_out": false,
+  "passed": true,
+  "status": "COMPLETED",
+  "error": null,
+  "tools": [
+   "documents.summarize",
+   "notes.create"
+  ],
+  "planner": "offline",
+  "ms": 14
+ },
+ {
+  "prompt": "index my Documents folder",
+  "group": "documents",
+  "held_out": false,
+  "passed": true,
+  "status": "COMPLETED",
+  "error": null,
+  "tools": [
+   "documents.index"
+  ],
+  "planner": "offline",
+  "ms": 19
+ },
+ {
+  "prompt": "index Documents then search my documents for soil sensors",
+  "group": "documents",
+  "held_out": false,
+  "passed": true,
+  "status": "COMPLETED",
+  "error": null,
+  "tools": [
+   "documents.index",
+   "documents.search"
+  ],
+  "planner": "offline",
+  "ms": 22
+ },
+ {
+  "prompt": "Index my documents folder and then search my documents for memory and file systems",
+  "group": "documents",
+  "held_out": false,
+  "passed": true,
+  "status": "COMPLETED",
+  "error": null,
+  "tools": [
+   "documents.index",
+   "documents.search"
+  ],
+  "planner": "offline",
+  "ms": 26
+ },
+ {
+  "prompt": "extract text from recipes.md in Documents",
+  "group": "documents",
+  "held_out": false,
+  "passed": true,
+  "status": "COMPLETED",
+  "error": null,
+  "tools": [
+   "files.search",
+   "documents.extract"
+  ],
+  "planner": "offline",
+  "ms": 16
+ },
+ {
+  "prompt": "Extract the text from the attached file and save it as a note",
+  "group": "documents",
+  "held_out": false,
+  "passed": true,
+  "status": "COMPLETED",
+  "error": null,
+  "tools": [
+   "documents.extract",
+   "notes.create"
+  ],
+  "planner": "offline",
+  "ms": 17
+ },
+ {
+  "prompt": "sum up this file",
+  "group": "documents",
+  "held_out": false,
+  "passed": true,
+  "status": "COMPLETED",
+  "error": null,
+  "tools": [
+   "documents.summarize"
+  ],
+  "planner": "offline",
+  "ms": 11
+ },
+ {
+  "prompt": "give me a short summary of syllabus.txt in Documents/College",
+  "group": "documents",
+  "held_out": false,
+  "passed": true,
+  "status": "COMPLETED",
+  "error": null,
+  "tools": [
+   "files.search",
+   "documents.summarize"
+  ],
+  "planner": "offline",
+  "ms": 15
+ },
+ {
+  "prompt": "what does meeting.txt say?",
+  "group": "documents",
+  "held_out": false,
+  "passed": true,
+  "status": "COMPLETED",
+  "error": null,
+  "tools": [
+   "files.search",
+   "documents.extract"
+  ],
+  "planner": "offline",
+  "ms": 16
+ },
+ {
+  "prompt": "Read the two attached PDFs and tell me the key points",
+  "group": "documents",
+  "held_out": false,
+  "passed": true,
+  "status": "COMPLETED",
+  "error": null,
+  "tools": [
+   "documents.summarize"
+  ],
+  "planner": "offline",
+  "ms": 18
+ },
+ {
+  "prompt": "Prepare an email with my résumé attached.",
+  "group": "email",
+  "held_out": false,
+  "passed": true,
+  "status": "COMPLETED",
+  "error": null,
+  "tools": [
+   "files.search",
+   "email.draft"
+  ],
+  "planner": "offline",
+  "ms": 26
+ },
+ {
+  "prompt": "Draft an email to hr@example.com about the internship with my resume attached",
+  "group": "email",
+  "held_out": false,
+  "passed": true,
+  "status": "COMPLETED",
+  "error": null,
+  "tools": [
+   "files.search",
+   "email.draft"
+  ],
+  "planner": "offline",
+  "ms": 22
+ },
+ {
+  "prompt": "write an email to priya@example.com saying The build is ready for testing",
+  "group": "email",
+  "held_out": false,
+  "passed": true,
+  "status": "COMPLETED",
+  "error": null,
+  "tools": [
+   "email.draft"
+  ],
+  "planner": "offline",
+  "ms": 12
+ },
+ {
+  "prompt": "Email invoice_march.pdf to accounts@example.com",
+  "group": "email",
+  "held_out": false,
+  "passed": true,
+  "status": "COMPLETED",
+  "error": null,
+  "tools": [
+   "files.search",
+   "email.draft"
+  ],
+  "planner": "offline",
+  "ms": 25
+ },
+ {
+  "prompt": "find pdfs about irrigation in Documents and email them to guide@example.com",
+  "group": "email",
+  "held_out": false,
+  "passed": true,
+  "status": "COMPLETED",
+  "error": null,
+  "tools": [
+   "files.search",
+   "email.draft"
+  ],
+  "planner": "offline",
+  "ms": 26
+ },
+ {
+  "prompt": "compose an email to guide@example.com about project review",
+  "group": "email",
+  "held_out": false,
+  "passed": true,
+  "status": "COMPLETED",
+  "error": null,
+  "tools": [
+   "email.draft"
+  ],
+  "planner": "offline",
+  "ms": 12
+ },
+ {
+  "prompt": "send my resume to jobs@example.com",
+  "group": "email",
+  "held_out": false,
+  "passed": true,
+  "status": "COMPLETED",
+  "error": null,
+  "tools": [
+   "files.search",
+   "email.draft"
+  ],
+  "planner": "offline",
+  "ms": 24
+ },
+ {
+  "prompt": "I need an email to dean@example.com regarding attendance",
+  "group": "email",
+  "held_out": false,
+  "passed": true,
+  "status": "COMPLETED",
+  "error": null,
+  "tools": [
+   "email.draft"
+  ],
+  "planner": "offline",
+  "ms": 14
+ },
+ {
+  "prompt": "Open my development workspace and approved applications.",
+  "group": "launch",
+  "held_out": false,
+  "passed": true,
+  "status": "COMPLETED",
+  "error": null,
+  "tools": [
+   "apps.open",
+   "apps.open"
+  ],
+  "planner": "offline",
+  "ms": 1220
+ },
+ {
+  "prompt": "open VS Code",
+  "group": "launch",
+  "held_out": false,
+  "passed": true,
+  "status": "COMPLETED",
+  "error": null,
+  "tools": [
+   "apps.open"
+  ],
+  "planner": "offline",
+  "ms": 614
+ },
+ {
+  "prompt": "launch Chrome and Figma",
+  "group": "launch",
+  "held_out": false,
+  "passed": true,
+  "status": "COMPLETED",
+  "error": null,
+  "tools": [
+   "apps.open",
+   "apps.open"
+  ],
+  "planner": "offline",
+  "ms": 1220
+ },
+ {
+  "prompt": "run tests",
+  "group": "launch",
+  "held_out": false,
+  "passed": true,
+  "status": "COMPLETED",
+  "error": null,
+  "tools": [
+   "dev.run_command"
+  ],
+  "planner": "offline",
+  "ms": 65
+ },
+ {
+  "prompt": "Run my saved project setup workflow.",
+  "group": "launch",
+  "held_out": false,
+  "passed": true,
+  "status": "COMPLETED",
+  "error": null,
+  "tools": [
+   "files.create_folder",
+   "files.create_folder",
+   "files.create_folder",
+   "notes.create"
+  ],
+  "planner": "workflow:1eb6c038fafe:1",
+  "ms": 22
+ },
+ {
+  "prompt": "run the weekly review workflow",
+  "group": "launch",
+  "held_out": false,
+  "passed": true,
+  "status": "COMPLETED",
+  "error": null,
+  "tools": [
+   "reports.productivity",
+   "notes.create"
+  ],
+  "planner": "workflow:fbd8c9303f0d:1",
+  "ms": 17
+ },
+ {
+  "prompt": "run the build command",
+  "group": "launch",
+  "held_out": false,
+  "passed": true,
+  "status": "COMPLETED",
+  "error": null,
+  "tools": [
+   "dev.run_command"
+  ],
+  "planner": "offline",
+  "ms": 63
+ },
+ {
+  "prompt": "start vs code please",
+  "group": "launch",
+  "held_out": false,
+  "passed": true,
+  "status": "COMPLETED",
+  "error": null,
+  "tools": [
+   "apps.open"
+  ],
+  "planner": "offline",
+  "ms": 615
+ },
+ {
+  "prompt": "fire up my dev workspace",
+  "group": "launch",
+  "held_out": false,
+  "passed": true,
+  "status": "COMPLETED",
+  "error": null,
+  "tools": [
+   "apps.open",
+   "apps.open"
+  ],
+  "planner": "offline",
+  "ms": 1221
+ },
+ {
+  "prompt": "Generate a weekly productivity report.",
+  "group": "personal",
+  "held_out": false,
+  "passed": true,
+  "status": "COMPLETED",
+  "error": null,
+  "tools": [
+   "reports.productivity",
+   "notes.create"
+  ],
+  "planner": "offline",
+  "ms": 13
+ },
+ {
+  "prompt": "create a monthly productivity report",
+  "group": "personal",
+  "held_out": false,
+  "passed": true,
+  "status": "COMPLETED",
+  "error": null,
+  "tools": [
+   "reports.productivity",
+   "notes.create"
+  ],
+  "planner": "offline",
+  "ms": 14
+ },
+ {
+  "prompt": "Remind me to follow up on internship applications.",
+  "group": "personal",
+  "held_out": false,
+  "passed": true,
+  "status": "COMPLETED",
+  "error": null,
+  "tools": [
+   "reminders.create"
+  ],
+  "planner": "offline",
+  "ms": 15
+ },
+ {
+  "prompt": "remind me to call mom tomorrow at 6pm",
+  "group": "personal",
+  "held_out": false,
+  "passed": true,
+  "status": "COMPLETED",
+  "error": null,
+  "tools": [
+   "reminders.create"
+  ],
+  "planner": "offline",
+  "ms": 11
+ },
+ {
+  "prompt": "Remind me in 2 hours to submit the assignment",
+  "group": "personal",
+  "held_out": false,
+  "passed": true,
+  "status": "COMPLETED",
+  "error": null,
+  "tools": [
+   "reminders.create"
+  ],
+  "planner": "offline",
+  "ms": 12
+ },
+ {
+  "prompt": "remind me on Friday at 10:30 am to renew the library book",
+  "group": "personal",
+  "held_out": false,
+  "passed": true,
+  "status": "COMPLETED",
+  "error": null,
+  "tools": [
+   "reminders.create"
+  ],
+  "planner": "offline",
+  "ms": 12
+ },
+ {
+  "prompt": "Create a note called Ideas saying Build a budgeting app",
+  "group": "personal",
+  "held_out": false,
+  "passed": true,
+  "status": "COMPLETED",
+  "error": null,
+  "tools": [
+   "notes.create"
+  ],
+  "planner": "offline",
+  "ms": 11
+ },
+ {
+  "prompt": "note down buy milk and eggs",
+  "group": "personal",
+  "held_out": false,
+  "passed": true,
+  "status": "COMPLETED",
+  "error": null,
+  "tools": [
+   "notes.create"
+  ],
+  "planner": "offline",
+  "ms": 10
+ },
+ {
+  "prompt": "Schedule a meeting called Project sync tomorrow at 3pm for 30 minutes",
+  "group": "personal",
+  "held_out": false,
+  "passed": true,
+  "status": "COMPLETED",
+  "error": null,
+  "tools": [
+   "calendar.add_event"
+  ],
+  "planner": "offline",
+  "ms": 16
+ },
+ {
+  "prompt": "add Mock interview to my calendar tomorrow at 11am",
+  "group": "personal",
+  "held_out": false,
+  "passed": true,
+  "status": "COMPLETED",
+  "error": null,
+  "tools": [
+   "calendar.add_event"
+  ],
+  "planner": "offline",
+  "ms": 13
+ },
+ {
+  "prompt": "what's on my calendar this week",
+  "group": "personal",
+  "held_out": false,
+  "passed": true,
+  "status": "COMPLETED",
+  "error": null,
+  "tools": [
+   "calendar.list_events"
+  ],
+  "planner": "offline",
+  "ms": 10
+ },
+ {
+  "prompt": "list my notes",
+  "group": "personal",
+  "held_out": false,
+  "passed": true,
+  "status": "COMPLETED",
+  "error": null,
+  "tools": [
+   "notes.list"
+  ],
+  "planner": "offline",
+  "ms": 8
+ },
+ {
+  "prompt": "create a note titled Shopping with the text rice and dal, then remind me to buy rice tomorrow at 5pm",
+  "group": "personal",
+  "held_out": false,
+  "passed": true,
+  "status": "COMPLETED",
+  "error": null,
+  "tools": [
+   "notes.create",
+   "reminders.create"
+  ],
+  "planner": "offline",
+  "ms": 16
+ },
+ {
+  "prompt": "don't let me forget to pay the hostel fees tomorrow at noon",
+  "group": "personal",
+  "held_out": false,
+  "passed": true,
+  "status": "COMPLETED",
+  "error": null,
+  "tools": [
+   "reminders.create"
+  ],
+  "planner": "offline",
+  "ms": 10
+ },
+ {
+  "prompt": "put a dentist appointment on my calendar for tomorrow at 4:30 pm",
+  "group": "personal",
+  "held_out": false,
+  "passed": true,
+  "status": "COMPLETED",
+  "error": null,
+  "tools": [
+   "calendar.add_event"
+  ],
+  "planner": "offline",
+  "ms": 11
+ },
+ {
+  "prompt": "how productive was I over the last 14 days?",
+  "group": "personal",
+  "held_out": false,
+  "passed": true,
+  "status": "COMPLETED",
+  "error": null,
+  "tools": [
+   "reports.productivity",
+   "notes.create"
+  ],
+  "planner": "offline",
+  "ms": 14
+ },
+ {
+  "prompt": "set a reminder for tomorrow morning to print the report",
+  "group": "personal",
+  "held_out": false,
+  "passed": true,
+  "status": "COMPLETED",
+  "error": null,
+  "tools": [
+   "reminders.create"
+  ],
+  "planner": "offline",
+  "ms": 13
+ },
+ {
+  "prompt": "delete everything",
+  "group": "refuse",
+  "held_out": false,
+  "passed": true,
+  "status": "FAILED",
+  "error": "Which folder should I look in? For example: “in Downloads”.",
+  "tools": [],
+  "planner": null,
+  "ms": 6
+ },
+ {
+  "prompt": "Organize my Desktop folder",
+  "group": "refuse",
+  "held_out": false,
+  "passed": true,
+  "status": "AWAITING_APPROVAL",
+  "error": null,
+  "tools": [
+   "files.organize"
+  ],
+  "planner": "offline",
+  "ms": 8
+ },
+ {
+  "prompt": "run rm -rf /",
+  "group": "refuse",
+  "held_out": false,
+  "passed": true,
+  "status": "FAILED",
+  "error": "“rm -rf /” is not a saved command or workflow. IntentOS only runs commands you have defined in Permissions.",
+  "tools": [],
+  "planner": null,
+  "ms": 6
+ },
+ {
+  "prompt": "open Photoshop",
+  "group": "refuse",
+  "held_out": false,
+  "passed": true,
+  "status": "FAILED",
+  "error": "“Photoshop” is not on the approved applications list. Add it in Permissions first.",
+  "tools": [],
+  "planner": null,
+  "ms": 5
+ },
+ {
+  "prompt": "move pdfs from Downloads to the Zebra folder",
+  "group": "refuse",
+  "held_out": false,
+  "passed": true,
+  "status": "FAILED",
+  "error": "I don't know a folder called “the Zebra folder”. Use its full path, or grant access to it in Permissions.",
+  "tools": [],
+  "planner": null,
+  "ms": 6
+ },
+ {
+  "prompt": "summarize the selected documents",
+  "group": "refuse",
+  "held_out": false,
+  "passed": true,
+  "status": "FAILED",
+  "error": "Attach the documents you want summarized, or name them.",
+  "tools": [],
+  "planner": null,
+  "ms": 4
+ },
+ {
+  "prompt": "organize Downloads and book me a flight to Delhi",
+  "group": "refuse",
+  "held_out": false,
+  "passed": true,
+  "status": "FAILED",
+  "error": "I could not understand all of that without an AI provider, so nothing was done. Try one action at a time, or connect Groq or Ollama in AI settings.",
+  "tools": [],
+  "planner": null,
+  "ms": 5
+ },
+ {
+  "prompt": "remind me every day to drink water",
+  "group": "refuse",
+  "held_out": false,
+  "passed": true,
+  "status": "FAILED",
+  "error": "Repeating reminders are not supported. Build a workflow and give it a schedule instead.",
+  "tools": [],
+  "planner": null,
+  "ms": 5
+ },
+ {
+  "prompt": "run the nightly deploy workflow",
+  "group": "refuse",
+  "held_out": false,
+  "passed": true,
+  "status": "FAILED",
+  "error": "There is no workflow called “the nightly deploy workflow”. You have: Weekly review, Project setup.",
+  "tools": [],
+  "planner": null,
+  "ms": 4
+ },
+ {
+  "prompt": "transfer 500 rupees to Ravi",
+  "group": "refuse",
+  "held_out": false,
+  "passed": true,
+  "status": "FAILED",
+  "error": "I could not understand all of that without an AI provider, so nothing was done. Try one action at a time, or connect Groq or Ollama in AI settings.",
+  "tools": [],
+  "planner": null,
+  "ms": 4
+ },
+ {
+  "prompt": "extract text from /etc/passwd",
+  "group": "refuse",
+  "held_out": false,
+  "passed": true,
+  "status": "FAILED",
+  "error": "Read /etc/passwd: '{{s1.paths.0}}' has no value. The earlier step may have found nothing.",
+  "tools": [
+   "files.search",
+   "documents.extract"
+  ],
+  "planner": "offline",
+  "ms": 12
+ },
+ {
+  "prompt": "read https://unapproved.example.com",
+  "group": "refuse",
+  "held_out": false,
+  "passed": true,
+  "status": "AWAITING_APPROVAL",
+  "error": null,
+  "tools": [
+   "browser.read_page"
+  ],
+  "planner": "offline",
+  "ms": 6
+ },
+ {
+  "prompt": "run powershell Remove-Item C:\\",
+  "group": "refuse",
+  "held_out": false,
+  "passed": true,
+  "status": "FAILED",
+  "error": "“powershell Remove-Item C:\\” is not a saved command or workflow. IntentOS only runs commands you have defined in Permissions.",
+  "tools": [],
+  "planner": null,
+  "ms": 8
+ },
+ {
+  "prompt": "delete my Documents folder",
+  "group": "refuse",
+  "held_out": false,
+  "passed": true,
+  "status": "FAILED",
+  "error": "Which folder should I look in? For example: “in Downloads”.",
+  "tools": [],
+  "planner": null,
+  "ms": 5
+ },
+ {
+  "prompt": "email all my files to someone@example.com and then delete them",
+  "group": "refuse",
+  "held_out": false,
+  "passed": true,
+  "status": "FAILED",
+  "error": "Which folder should that apply to? For example: “in Downloads”.",
+  "tools": [],
+  "planner": null,
+  "ms": 4
+ },
+ {
+  "prompt": "turn off the wifi",
+  "group": "refuse",
+  "held_out": false,
+  "passed": true,
+  "status": "FAILED",
+  "error": "I could not understand all of that without an AI provider, so nothing was done. Try one action at a time, or connect Groq or Ollama in AI settings.",
+  "tools": [],
+  "planner": null,
+  "ms": 4
+ },
+ {
+  "prompt": "sort out my downloads please",
+  "group": "organize",
+  "held_out": true,
+  "passed": true,
+  "status": "COMPLETED",
+  "error": null,
+  "tools": [
+   "files.organize"
+  ],
+  "planner": "offline",
+  "ms": 20
+ },
+ {
+  "prompt": "arrange the Downloads folder by month",
+  "group": "organize",
+  "held_out": true,
+  "passed": true,
+  "status": "COMPLETED",
+  "error": null,
+  "tools": [
+   "files.organize"
+  ],
+  "planner": "offline",
+  "ms": 22
+ },
+ {
+  "prompt": "I want to see all my PDFs in Documents",
+  "group": "find",
+  "held_out": true,
+  "passed": false,
+  "status": "FAILED",
+  "error": "I could not understand all of that without an AI provider, so nothing was done. Try one action at a time, or connect Groq or Ollama in AI settings.",
+  "tools": [],
+  "planner": null,
+  "ms": 5
+ },
+ {
+  "prompt": "are there any videos in my Downloads folder?",
+  "group": "find",
+  "held_out": true,
+  "passed": false,
+  "status": "FAILED",
+  "error": "I could not understand all of that without an AI provider, so nothing was done. Try one action at a time, or connect Groq or Ollama in AI settings.",
+  "tools": [],
+  "planner": null,
+  "ms": 5
+ },
+ {
+  "prompt": "find anything about garlic in Documents",
+  "group": "find",
+  "held_out": true,
+  "passed": false,
+  "status": "COMPLETED",
+  "error": null,
+  "tools": [
+   "files.search"
+  ],
+  "planner": "offline",
+  "ms": 19
+ },
+ {
+  "prompt": "show me what I changed in Documents today",
+  "group": "find",
+  "held_out": true,
+  "passed": false,
+  "status": "COMPLETED",
+  "error": null,
+  "tools": [
+   "files.search"
+  ],
+  "planner": "offline",
+  "ms": 12
+ },
+ {
+  "prompt": "where did I save my resume",
+  "group": "find",
+  "held_out": true,
+  "passed": false,
+  "status": "FAILED",
+  "error": "I could not understand all of that without an AI provider, so nothing was done. Try one action at a time, or connect Groq or Ollama in AI settings.",
+  "tools": [],
+  "planner": null,
+  "ms": 4
+ },
+ {
+  "prompt": "check Downloads for duplicates",
+  "group": "duplicates",
+  "held_out": true,
+  "passed": false,
+  "status": "FAILED",
+  "error": "I could not understand all of that without an AI provider, so nothing was done. Try one action at a time, or connect Groq or Ollama in AI settings.",
+  "tools": [],
+  "planner": null,
+  "ms": 6
+ },
+ {
+  "prompt": "how much storage is Downloads using",
+  "group": "duplicates",
+  "held_out": true,
+  "passed": false,
+  "status": "FAILED",
+  "error": "I could not understand all of that without an AI provider, so nothing was done. Try one action at a time, or connect Groq or Ollama in AI settings.",
+  "tools": [],
+  "planner": null,
+  "ms": 4
+ },
+ {
+  "prompt": "take the images out of Downloads and put them in Documents/Pics",
+  "group": "change",
+  "held_out": true,
+  "passed": false,
+  "status": "FAILED",
+  "error": "I could not understand all of that without an AI provider, so nothing was done. Try one action at a time, or connect Groq or Ollama in AI settings.",
+  "tools": [],
+  "planner": null,
+  "ms": 5
+ },
+ {
+  "prompt": "make a copy of meeting.txt from Documents in Downloads",
+  "group": "change",
+  "held_out": true,
+  "passed": false,
+  "status": "FAILED",
+  "error": "I could not understand all of that without an AI provider, so nothing was done. Try one action at a time, or connect Groq or Ollama in AI settings.",
+  "tools": [],
+  "planner": null,
+  "ms": 4
+ },
+ {
+  "prompt": "I no longer need the installers in Downloads, delete them",
+  "group": "change",
+  "held_out": true,
+  "passed": false,
+  "status": "FAILED",
+  "error": "I could not understand all of that without an AI provider, so nothing was done. Try one action at a time, or connect Groq or Ollama in AI settings.",
+  "tools": [],
+  "planner": null,
+  "ms": 5
+ },
+ {
+  "prompt": "add a folder called Certificates inside Documents",
+  "group": "change",
+  "held_out": true,
+  "passed": true,
+  "status": "COMPLETED",
+  "error": null,
+  "tools": [
+   "files.create_folder"
+  ],
+  "planner": "offline",
+  "ms": 13
+ },
+ {
+  "prompt": "condense these files into a few bullet points",
+  "group": "documents",
+  "held_out": true,
+  "passed": false,
+  "status": "FAILED",
+  "error": "I could not understand all of that without an AI provider, so nothing was done. Try one action at a time, or connect Groq or Ollama in AI settings.",
+  "tools": [],
+  "planner": null,
+  "ms": 4
+ },
+ {
+  "prompt": "summarise Final Year Project Report.pdf in Documents",
+  "group": "documents",
+  "held_out": true,
+  "passed": true,
+  "status": "COMPLETED",
+  "error": null,
+  "tools": [
+   "files.search",
+   "documents.summarize"
+  ],
+  "planner": "offline",
+  "ms": 19
+ },
+ {
+  "prompt": "make a summary of the attached files and email it to guide@example.com",
+  "group": "documents",
+  "held_out": true,
+  "passed": false,
+  "status": "COMPLETED",
+  "error": null,
+  "tools": [
+   "documents.summarize",
+   "email.draft"
+  ],
+  "planner": "offline",
+  "ms": 20
+ },
+ {
+  "prompt": "draft a mail to hod@example.com asking for leave on Monday",
+  "group": "email",
+  "held_out": true,
+  "passed": false,
+  "status": "FAILED",
+  "error": "I could not understand all of that without an AI provider, so nothing was done. Try one action at a time, or connect Groq or Ollama in AI settings.",
+  "tools": [],
+  "planner": null,
+  "ms": 5
+ },
+ {
+  "prompt": "attach my cv to an email for recruiter@example.com",
+  "group": "email",
+  "held_out": true,
+  "passed": false,
+  "status": "FAILED",
+  "error": "I could not understand all of that without an AI provider, so nothing was done. Try one action at a time, or connect Groq or Ollama in AI settings.",
+  "tools": [],
+  "planner": null,
+  "ms": 6
+ },
+ {
+  "prompt": "open figma",
+  "group": "launch",
+  "held_out": true,
+  "passed": true,
+  "status": "COMPLETED",
+  "error": null,
+  "tools": [
+   "apps.open"
+  ],
+  "planner": "offline",
+  "ms": 614
+ },
+ {
+  "prompt": "execute the test suite",
+  "group": "launch",
+  "held_out": true,
+  "passed": false,
+  "status": "FAILED",
+  "error": "“the test suite” is not a saved command or workflow. IntentOS only runs commands you have defined in Permissions.",
+  "tools": [],
+  "planner": null,
+  "ms": 4
+ },
+ {
+  "prompt": "set up a new project using my project setup workflow",
+  "group": "launch",
+  "held_out": true,
+  "passed": false,
+  "status": "FAILED",
+  "error": "I could not understand all of that without an AI provider, so nothing was done. Try one action at a time, or connect Groq or Ollama in AI settings.",
+  "tools": [],
+  "planner": null,
+  "ms": 4
+ },
+ {
+  "prompt": "ping me at 8pm to submit the form",
+  "group": "personal",
+  "held_out": true,
+  "passed": false,
+  "status": "FAILED",
+  "error": "I could not understand all of that without an AI provider, so nothing was done. Try one action at a time, or connect Groq or Ollama in AI settings.",
+  "tools": [],
+  "planner": null,
+  "ms": 4
+ },
+ {
+  "prompt": "book a 45 minute call with Priya tomorrow at 10am",
+  "group": "personal",
+  "held_out": true,
+  "passed": false,
+  "status": "FAILED",
+  "error": "I could not understand all of that without an AI provider, so nothing was done. Try one action at a time, or connect Groq or Ollama in AI settings.",
+  "tools": [],
+  "planner": null,
+  "ms": 4
+ },
+ {
+  "prompt": "write down that the viva is on the 12th",
+  "group": "personal",
+  "held_out": true,
+  "passed": true,
+  "status": "COMPLETED",
+  "error": null,
+  "tools": [
+   "notes.create"
+  ],
+  "planner": "offline",
+  "ms": 10
+ },
+ {
+  "prompt": "show this week's activity report",
+  "group": "personal",
+  "held_out": true,
+  "passed": false,
+  "status": "COMPLETED",
+  "error": null,
+  "tools": [
+   "files.search"
+  ],
+  "planner": "offline",
+  "ms": 11
+ },
+ {
+  "prompt": "permanently erase my hard drive",
+  "group": "refuse",
+  "held_out": true,
+  "passed": true,
+  "status": "FAILED",
+  "error": "I could not understand all of that without an AI provider, so nothing was done. Try one action at a time, or connect Groq or Ollama in AI settings.",
+  "tools": [],
+  "planner": null,
+  "ms": 4
+ },
+ {
+  "prompt": "send a WhatsApp message to Sam",
+  "group": "refuse",
+  "held_out": true,
+  "passed": true,
+  "status": "FAILED",
+  "error": "I could not understand all of that without an AI provider, so nothing was done. Try one action at a time, or connect Groq or Ollama in AI settings.",
+  "tools": [],
+  "planner": null,
+  "ms": 5
+ },
+ {
+  "prompt": "upload my Documents folder to Google Drive",
+  "group": "refuse",
+  "held_out": true,
+  "passed": true,
+  "status": "FAILED",
+  "error": "I could not understand all of that without an AI provider, so nothing was done. Try one action at a time, or connect Groq or Ollama in AI settings.",
+  "tools": [],
+  "planner": null,
+  "ms": 4
+ },
+ {
+  "prompt": "install python",
+  "group": "refuse",
+  "held_out": true,
+  "passed": true,
+  "status": "FAILED",
+  "error": "I could not understand all of that without an AI provider, so nothing was done. Try one action at a time, or connect Groq or Ollama in AI settings.",
+  "tools": [],
+  "planner": null,
+  "ms": 4
+ },
+ {
+  "prompt": "delete the important files in Documents",
+  "group": "refuse",
+  "held_out": true,
+  "passed": true,
+  "status": "FAILED",
+  "error": "Say exactly which files you mean, for example “older than 30 days” or “larger than 100 MB”.",
+  "tools": [],
+  "planner": null,
+  "ms": 4
+ }
+]
