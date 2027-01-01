@@ -10,7 +10,7 @@ import subprocess
 import sys
 import threading
 import time
-from datetime import datetime
+from datetime import UTC, datetime
 from pathlib import Path
 
 from pydantic import Field
@@ -224,7 +224,7 @@ class NotesOut(Model):
 def list_notes(a: Empty, ctx: ToolContext) -> NotesOut:
     files = sorted(ctx.config.notes_dir.glob("*.md"), key=lambda p: -p.stat().st_mtime)
     return NotesOut(notes=[{"name": p.stem, "path": str(p), "preview": p.read_text("utf-8")[:300],
-                            "modified": datetime.fromtimestamp(p.stat().st_mtime).astimezone().isoformat()} for p in files[:200]])
+                            "modified": datetime.fromtimestamp(p.stat().st_mtime, UTC).astimezone().isoformat()} for p in files[:200]])
 
 
 # reminders and calendar ---------------------------------------------------------------

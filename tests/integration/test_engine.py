@@ -1,5 +1,6 @@
 """The execution lifecycle: approval, cancellation, recovery, undo and restart."""
 
+import json
 import sys
 import threading
 import time
@@ -126,7 +127,7 @@ def test_interrupted_move_resumes_after_restart(make, home):
 
 def test_unrepeatable_step_waits_for_the_user_after_restart(make, home):
     s = make()
-    s.db.execute("INSERT INTO dev_commands VALUES('hello','Hello',?,?,60)", (f'["{sys.executable}","-c","print(1)"]', str(home)))
+    s.db.execute("INSERT INTO dev_commands VALUES('hello','Hello',?,?,60)", (json.dumps([sys.executable, "-c", "print(1)"]), str(home)))
     s.policy.grant("command", "hello", "run")
     t = ask(s, "run hello", yes=False)
     s.db.execute("UPDATE tasks SET status='EXECUTING', approved_hash='x' WHERE id=?", (t["id"],))
@@ -153,8 +154,6 @@ def test_command_is_killed_with_its_children_on_cancel(granted, home):
     mark = home / "mark"
     child = f"import time; time.sleep(1.5); open({str(mark)!r},'w')"
     parent = f"import subprocess,sys; subprocess.run([sys.executable,'-c',{child!r}])"
-    import json
-
     granted.db.execute("INSERT INTO dev_commands VALUES('slow','Slow',?,?,60)", (json.dumps([sys.executable, "-c", parent]), str(home)))
     granted.policy.grant("command", "slow", "run")
     t = ask(granted, "run slow", yes=False)

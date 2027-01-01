@@ -11,7 +11,7 @@ import time
 import unicodedata
 import zipfile
 from collections.abc import Iterator
-from datetime import datetime
+from datetime import UTC, datetime
 from pathlib import Path
 from typing import Literal
 
@@ -122,7 +122,7 @@ class FileInfo(Model):
 def info(path: Path, matched: str = "filter") -> FileInfo:
     st = path.stat()
     return FileInfo(path=str(path), name=path.name, size=st.st_size, category=category(path), matched=matched,
-                    modified=datetime.fromtimestamp(st.st_mtime).astimezone().isoformat(timespec="seconds"))
+                    modified=datetime.fromtimestamp(st.st_mtime, UTC).astimezone().isoformat(timespec="seconds"))
 
 
 # search -------------------------------------------------------------------
@@ -301,7 +301,7 @@ def organize_preview(a: OrganizeIn, ctx: ToolContext) -> Preview:
         if ext in _IN_PROGRESS or e.name.lower() in ("desktop.ini", "thumbs.db"):
             continue
         sub = {"type": category(p), "extension": ext.upper() or "No extension",
-               "date": datetime.fromtimestamp(e.stat().st_mtime).strftime("%Y-%m")}[a.by]
+               "date": datetime.fromtimestamp(e.stat().st_mtime, UTC).astimezone().strftime("%Y-%m")}[a.by]
         changes.append(Change(op="move", source=str(p), target=str(plan_target(root / sub / p.name, taken)), detail=sub))
     groups = len({c.detail for c in changes})
     summary = (f"Move {len(changes)} file{'s' * (len(changes) != 1)} into {groups} folder{'s' * (groups != 1)} in {root.name}"

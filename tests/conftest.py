@@ -12,6 +12,21 @@ sys.path.insert(0, str(Path(__file__).parents[1]))
 from backend.config import Config
 from backend.services import Services
 
+ROOT = Path(__file__).parents[1]
+
+
+def scratch_root() -> str | None:
+    """Windows keeps temporary files in AppData, which IntentOS rightly refuses to touch. Use the repository instead."""
+    if sys.platform != "win32":
+        return None
+    (ROOT / ".scratch").mkdir(exist_ok=True)
+    return str(ROOT / ".scratch")
+
+
+def pytest_configure(config):
+    if (root := scratch_root()) and not config.option.basetemp:
+        config.option.basetemp = str(Path(root) / "pytest")
+
 
 @pytest.fixture
 def home(tmp_path: Path) -> Path:

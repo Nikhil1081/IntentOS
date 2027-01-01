@@ -135,7 +135,7 @@ def test_email_with_resume(granted, home):
     make_pdf(home / "Documents/Old Résumé.pdf", "old")
     import os
 
-    os.utime(home / "Documents/Old Résumé.pdf", (1, 1))
+    os.utime(home / "Documents/Old Résumé.pdf", (1e9, 1e9))
     new = make_pdf(home / "Documents/Nikhil Résumé 2027.pdf", "new")
     t = ask(granted, "Prepare an email to hr@example.com with my résumé attached", yes=False)
     assert t["steps"][1]["preview"]["changes"][1]["source"] == str(new)

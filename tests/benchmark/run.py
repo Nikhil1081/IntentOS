@@ -20,7 +20,7 @@ from pathlib import Path
 from backend.config import Config
 from backend.services import Services
 from tests.benchmark.tasks import TASKS, Case, World, build_world, prepare
-from tests.conftest import ask
+from tests.conftest import ask, scratch_root
 
 # Kept by hand: the held-out result the first time it was ever run, before any bug it revealed was fixed.
 FIRST_HELD_OUT = {"offline": "11 of 30 (37%)"}
@@ -28,7 +28,7 @@ ROOT = Path(__file__).parents[2]
 
 
 def run_case(c: Case, groq: bool) -> dict:
-    with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as tmp:
+    with tempfile.TemporaryDirectory(dir=scratch_root(), ignore_cleanup_errors=True) as tmp:
         home = Path(os.path.realpath(tmp)) / "home"
         build_world(home)
         s = Services(Config(data_dir=Path(tmp) / "data", home=home, use_keyring=False))

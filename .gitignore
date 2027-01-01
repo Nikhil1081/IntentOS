@@ -12,3 +12,6 @@ __pycache__/
 *.log
 apps/desktop/src-tauri/gen/
 .dev-data/
+.scratch/
+.smoke-*/
+results.xml

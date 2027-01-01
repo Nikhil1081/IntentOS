@@ -13,7 +13,8 @@ import httpx
 
 def main() -> int:
     exe = Path(sys.argv[1]) / ("intentos-backend.exe" if sys.platform == "win32" else "intentos-backend")
-    with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as tmp:
+    # Not the system temp folder: on Windows that is in AppData, which the engine refuses to touch.
+    with tempfile.TemporaryDirectory(dir=Path.cwd(), prefix=".smoke-", ignore_cleanup_errors=True) as tmp:
         home = Path(os.path.realpath(tmp)) / "home"
         (home / "Downloads").mkdir(parents=True)
         (home / "Downloads" / "a.pdf").write_text("x")
@@ -33,7 +34,7 @@ def main() -> int:
                 elif t["status"] in ("COMPLETED", "FAILED", "CANCELLED"):
                     break
                 time.sleep(0.1)
-            print(f"{prompt}: {t['status']} {t['error'] or ''}")
+            print(f"{'' if t['status'] == 'COMPLETED' else '::error::'}{prompt}: {t['status']} {t['error'] or t['approval'] or ''}")
             if t["status"] != "COMPLETED":
                 return 1
         if not (home / "Downloads" / "Documents" / "a.pdf").exists():

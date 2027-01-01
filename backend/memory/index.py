@@ -6,7 +6,7 @@ import logging
 import re
 import threading
 import zlib
-from datetime import datetime
+from datetime import UTC, datetime
 from pathlib import Path
 from typing import TYPE_CHECKING, Protocol
 
@@ -118,7 +118,7 @@ class DocumentIndex:
                 meta = {"name": path.name, "extension": path.suffix.lower().lstrip("."),
                         "pages": len(sections) if sections[0].page else None,
                         "words": sum(len(s.text.split()) for s in sections),
-                        "modified": datetime.fromtimestamp(st.st_mtime).astimezone().isoformat(timespec="seconds")}
+                        "modified": datetime.fromtimestamp(st.st_mtime, UTC).astimezone().isoformat(timespec="seconds")}
                 with self.db.tx() as c:
                     c.execute("DELETE FROM documents WHERE path=?", (str(path),))
                     doc_id = c.execute(
