@@ -23,8 +23,8 @@
 | State preserved after a restart | Met, same file |
 | Reject instructions in indexed documents | Met for the tested attacks. See the known gaps in [SECURITY.md](SECURITY.md) |
 | Benchmark of at least 100 tasks with real rates | Met: 142 tasks. The offline planner was measured; Groq was not |
-| Working Windows installer | **Not verified.** The workflow is written, but has not run yet |
+| Working Windows installer | Built by GitHub Actions, where the packaged engine also ran real tasks on Windows. **Installing it and using the window on a Windows PC has not been tested** |
 | No API keys in frontend code or logs | Met in `tests/security` |
 | Document unsupported operations | This page |
 
-Development and testing so far were on Linux, where the packaged app was installed and used. The Groq and voice code was tested against a local stand-in server, not the real service.
+The engine, security and benchmark tests pass on Windows and Linux. The full packaged app has been installed and used on Linux only. The Groq and voice code was tested against a local stand-in server, not the real service.
