@@ -27,8 +27,9 @@ from backend.execution import plan as plans
 from backend.execution.plan import Plan, PlanError
 from backend.execution.state import ACTIVE, InvalidTransition, transition
 from backend.policies.engine import Decision, PolicyError
-from backend.tools.base import NothingToDo, (
+from backend.tools.base import (
     Cancelled,
+    NothingToDo,
     Preview,
     Tool,
     ToolContext,
