@@ -1,0 +1,17 @@
+{
+  "name": "intentos",
+  "type": "module",
+  "private": true,
+  "version": "0.1.0",
+  "workspaces": ["apps/desktop", "packages/*"],
+  "scripts": {
+    "dev": "python scripts/dev.py",
+    "build": "npm run build -w @intentos/desktop",
+    "typecheck": "npm run typecheck -w @intentos/desktop",
+    "test": "npm run test -w @intentos/desktop",
+    "schemas": "python -m scripts.export_schemas",
+    "test:e2e": "playwright test -c tests/e2e/playwright.config.ts",
+    "tauri": "npm run tauri -w @intentos/desktop --"
+  },
+  "devDependencies": { "@playwright/test": "^1.60.0" }
+}

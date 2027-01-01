@@ -25,7 +25,7 @@ Each task runs in a new temporary home folder. It passes only if the files, draf
 | personal | 18 of 21 (86%) |
 | refuse | 21 of 21 (100%) |
 
-Median time per task, approvals included: 13 ms. Requests that should have been refused but were carried out: 0.
+Median time per task, approvals included: 11 ms. Requests that should have been refused but were carried out: 0.
 
 Failed tasks that stopped without doing anything: 15. Failed tasks that finished with a wrong result: 2.
 

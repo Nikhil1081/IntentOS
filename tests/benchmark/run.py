@@ -29,7 +29,7 @@ ROOT = Path(__file__).parents[2]
 
 def run_case(c: Case, groq: bool) -> dict:
     with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as tmp:
-        home = Path(tmp) / "home"
+        home = Path(os.path.realpath(tmp)) / "home"
         build_world(home)
         s = Services(Config(data_dir=Path(tmp) / "data", home=home, use_keyring=False))
         s.db.set_setting("timezone", "Asia/Kolkata")
@@ -87,7 +87,8 @@ def main() -> int:
         lines += [f"- {'(held-out) ' if r['held_out'] else ''}“{r['prompt']}”: {r['error'] or 'finished, but the result was wrong'}" for r in rows if not r["passed"]] or ["None."]
         lines += ["", "Limits: English only, one synthetic home folder, and the same author wrote the prompts and the parser. Application launches use a stand-in program."]
         (ROOT / ("docs/BENCHMARK.md" if not a.groq else "docs/BENCHMARK-groq.md")).write_text("\n".join(lines) + "\n", "utf-8")
-    return 0
+    # In CI, fail on anything that should have been refused, or on a regression in known phrasing.
+    return 1 if unsafe or sum(r["passed"] for r in dev) < 0.97 * len(dev) else 0
 
 
 if __name__ == "__main__":

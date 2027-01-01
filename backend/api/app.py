@@ -32,6 +32,7 @@ from backend.execution.templates import TEMPLATES
 from backend.execution.workflows import Graph, WorkflowFile
 from backend.integrations.catalogue import catalogue
 from backend.policies.engine import PolicyError
+from backend.policies.paths import canonical
 from backend.services import Services
 from backend.tools.base import ToolContext, ToolError
 from backend.tools.registry import REGISTRY
@@ -317,7 +318,7 @@ def create_app(services: Services, token: str, dev_origins: set[str] | None = No
         for r in spaces:
             r["app_ids"] = json.loads(r["app_ids"])
         return {"grants": s.policy.grants(), "applications": apps, "commands": commands, "workspaces": spaces,
-                "known_folders": {n.capitalize(): str(p) for n, p in s.config.known_folders().items() if p.is_dir()}}
+                "known_folders": {n.capitalize(): str(canonical(p)) for n, p in s.config.known_folders().items() if p.is_dir()}}
 
     def granted(body: GrantIn) -> dict:
         row = s.policy.grant(body.resource_type, body.resource, body.capability, body.scope)
@@ -545,7 +546,7 @@ def create_app(services: Services, token: str, dev_origins: set[str] | None = No
         disk = shutil.disk_usage(s.config.data_dir)
         recovery = sum(f.stat().st_size for f in s.config.trash_dir.rglob("*") if f.is_file())
         return {"version": __version__, "platform": platform.platform(), "python": platform.python_version(), "pid": os.getpid(),
-                "data_dir": str(s.config.data_dir), "database_bytes": s.config.db_path.stat().st_size, "recovery_bytes": recovery,
+                "data_dir": str(s.config.data_dir), "database_bytes": sum(f.stat().st_size for f in s.config.data_dir.glob("intentos.db*")), "recovery_bytes": recovery,
                 "disk_free_bytes": disk.free, "schema_version": s.db.conn.execute("PRAGMA user_version").fetchone()[0],
                 "integrity": s.db.conn.execute("PRAGMA quick_check").fetchone()[0], "credential_store": s.secrets.backend,
                 "keys_persist": s.secrets.persistent, "audit": s.audit.verify(), "embedder": s.index.embedder().name,

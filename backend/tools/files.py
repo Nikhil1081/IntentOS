@@ -363,8 +363,9 @@ class TrashIn(Model):
 
 def trash_preview(a: TrashIn, ctx: ToolContext) -> Preview:
     files = _source_files(a.paths, ctx)
-    size = sum(p.stat().st_size for p in files) / 1e6
-    return Preview(summary=f"Move {len(files)} file{'s' * (len(files) != 1)} ({size:.1f} MB) to IntentOS recovery",
+    size = sum(p.stat().st_size for p in files)
+    amount = f"{size / 1e6:.1f} MB" if size >= 1e5 else f"{max(1, round(size / 1e3))} KB"
+    return Preview(summary=f"Move {len(files)} file{'s' * (len(files) != 1)} ({amount}) to IntentOS recovery",
                    changes=[Change(op="trash", source=str(p)) for p in files])
 
 

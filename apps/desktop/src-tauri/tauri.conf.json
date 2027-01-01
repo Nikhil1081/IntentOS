@@ -1,0 +1,17 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "IntentOS",
+  "version": "0.1.0",
+  "identifier": "app.intentos.desktop",
+  "build": { "beforeDevCommand": "npm run dev", "beforeBuildCommand": "npm run build", "devUrl": "http://127.0.0.1:1420", "frontendDist": "../dist" },
+  "app": {
+    "windows": [{ "title": "IntentOS", "width": 1240, "height": 840, "minWidth": 480, "minHeight": 560, "backgroundColor": "#1c1f21", "useHttpsScheme": false }],
+    "security": { "csp": "default-src 'self'; connect-src 'self' ipc: http://ipc.localhost http://127.0.0.1:*; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; media-src 'self' blob:; object-src 'none'; base-uri 'none'; frame-src 'none'" }
+  },
+  "bundle": {
+    "active": true, "targets": ["nsis", "deb", "appimage", "dmg"], "category": "Productivity",
+    "shortDescription": "Turn your intentions into actions.",
+    "icon": ["icons/32x32.png", "icons/128x128.png", "icons/128x128@2x.png", "icons/icon.icns", "icons/icon.ico"],
+    "windows": { "nsis": { "installMode": "currentUser" }, "webviewInstallMode": { "type": "downloadBootstrapper" } }
+  }
+}

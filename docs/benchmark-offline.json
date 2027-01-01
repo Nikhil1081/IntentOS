@@ -10,7 +10,7 @@
    "files.organize"
   ],
   "planner": "offline",
-  "ms": 26
+  "ms": 23
  },
  {
   "prompt": "tidy up downloads",
@@ -23,7 +23,7 @@
    "files.organize"
   ],
   "planner": "offline",
-  "ms": 19
+  "ms": 15
  },
  {
   "prompt": "Please sort the files in my Downloads folder by type",
@@ -36,7 +36,7 @@
    "files.organize"
   ],
   "planner": "offline",
-  "ms": 20
+  "ms": 16
  },
  {
   "prompt": "Clean up my Downloads folder",
@@ -49,7 +49,7 @@
    "files.organize"
   ],
   "planner": "offline",
-  "ms": 20
+  "ms": 16
  },
  {
   "prompt": "Organise Downloads by date",
@@ -62,7 +62,7 @@
    "files.organize"
   ],
   "planner": "offline",
-  "ms": 18
+  "ms": 16
  },
  {
   "prompt": "organize downloads by extension",
@@ -75,7 +75,7 @@
    "files.organize"
   ],
   "planner": "offline",
-  "ms": 20
+  "ms": 15
  },
  {
   "prompt": "Can you group the files in Downloads into folders by category?",
@@ -88,7 +88,7 @@
    "files.organize"
   ],
   "planner": "offline",
-  "ms": 16
+  "ms": 17
  },
  {
   "prompt": "could you put everything in my downloads folder into folders based on what kind of file it is",
@@ -101,7 +101,7 @@
    "files.organize"
   ],
   "planner": "offline",
-  "ms": 22
+  "ms": 20
  },
  {
   "prompt": "Find all PDFs related to my final-year project.",
@@ -114,7 +114,7 @@
    "files.search"
   ],
   "planner": "offline",
-  "ms": 61
+  "ms": 63
  },
  {
   "prompt": "find pdfs in Documents",
@@ -127,7 +127,7 @@
    "files.search"
   ],
   "planner": "offline",
-  "ms": 11
+  "ms": 10
  },
  {
   "prompt": "Show me all images in Downloads",
@@ -140,7 +140,7 @@
    "files.search"
   ],
   "planner": "offline",
-  "ms": 12
+  "ms": 9
  },
  {
   "prompt": "find .tmp files in Downloads",
@@ -153,7 +153,7 @@
    "files.search"
   ],
   "planner": "offline",
-  "ms": 11
+  "ms": 9
  },
  {
   "prompt": "Find files larger than 1 MB in Downloads",
@@ -166,7 +166,7 @@
    "files.search"
   ],
   "planner": "offline",
-  "ms": 10
+  "ms": 9
  },
  {
   "prompt": "find spreadsheets in downloads",
@@ -192,7 +192,7 @@
    "files.search"
   ],
   "planner": "offline",
-  "ms": 12
+  "ms": 9
  },
  {
   "prompt": "Find documents mentioning lentils in Documents",
@@ -205,7 +205,7 @@
    "files.search"
   ],
   "planner": "offline",
-  "ms": 19
+  "ms": 15
  },
  {
   "prompt": "list videos in Downloads",
@@ -218,7 +218,7 @@
    "files.search"
   ],
   "planner": "offline",
-  "ms": 11
+  "ms": 8
  },
  {
   "prompt": "find files in Downloads modified in the last 7 days",
@@ -231,7 +231,7 @@
    "files.search"
   ],
   "planner": "offline",
-  "ms": 11
+  "ms": 9
  },
  {
   "prompt": "where is invoice_march.pdf",
@@ -244,7 +244,7 @@
    "files.search"
   ],
   "planner": "offline",
-  "ms": 11
+  "ms": 9
  },
  {
   "prompt": "Locate PDFs containing budget in Documents",
@@ -257,7 +257,7 @@
    "files.search"
   ],
   "planner": "offline",
-  "ms": 18
+  "ms": 14
  },
  {
   "prompt": "find the largest files in Downloads",
@@ -270,7 +270,7 @@
    "files.search"
   ],
   "planner": "offline",
-  "ms": 11
+  "ms": 10
  },
  {
   "prompt": "look for text files about scheduling in Documents",
@@ -283,7 +283,7 @@
    "files.search"
   ],
   "planner": "offline",
-  "ms": 11
+  "ms": 9
  },
  {
   "prompt": "which PDFs do I have about irrigation?",
@@ -296,7 +296,7 @@
    "files.search"
   ],
   "planner": "offline",
-  "ms": 75
+  "ms": 74
  },
  {
   "prompt": "pull up every photo I downloaded",
@@ -309,7 +309,7 @@
    "files.search"
   ],
   "planner": "offline",
-  "ms": 11
+  "ms": 12
  },
  {
   "prompt": "show pictures in Downloads from the last week",
@@ -322,7 +322,7 @@
    "files.search"
   ],
   "planner": "offline",
-  "ms": 11
+  "ms": 10
  },
  {
   "prompt": "Find duplicate files in Downloads",
@@ -335,7 +335,7 @@
    "files.find_duplicates"
   ],
   "planner": "offline",
-  "ms": 11
+  "ms": 9
  },
  {
   "prompt": "delete duplicates in Downloads",
@@ -349,7 +349,7 @@
    "files.trash"
   ],
   "planner": "offline",
-  "ms": 18
+  "ms": 14
  },
  {
   "prompt": "how big is my Downloads folder?",
@@ -362,7 +362,7 @@
    "files.folder_stats"
   ],
   "planner": "offline",
-  "ms": 11
+  "ms": 9
  },
  {
   "prompt": "what is taking up space in Downloads",
@@ -375,7 +375,7 @@
    "files.folder_stats"
   ],
   "planner": "offline",
-  "ms": 11
+  "ms": 10
  },
  {
   "prompt": "do I have any duplicate files in Downloads?",
@@ -402,7 +402,7 @@
    "files.move"
   ],
   "planner": "offline",
-  "ms": 16
+  "ms": 15
  },
  {
   "prompt": "move images from Downloads to Documents/Photos",
@@ -416,7 +416,7 @@
    "files.move"
   ],
   "planner": "offline",
-  "ms": 18
+  "ms": 17
  },
  {
   "prompt": "Copy the csv files from Downloads to Documents/Marks",
@@ -430,7 +430,7 @@
    "files.copy"
   ],
   "planner": "offline",
-  "ms": 19
+  "ms": 18
  },
  {
   "prompt": "Delete all .tmp files in Downloads",
@@ -444,7 +444,7 @@
    "files.trash"
   ],
   "planner": "offline",
-  "ms": 17
+  "ms": 16
  },
  {
   "prompt": "Remove installers from Downloads",
@@ -458,7 +458,7 @@
    "files.trash"
   ],
   "planner": "offline",
-  "ms": 16
+  "ms": 13
  },
  {
   "prompt": "rename meeting.txt to standup.txt in Documents",
@@ -472,7 +472,7 @@
    "files.rename"
   ],
   "planner": "offline",
-  "ms": 18
+  "ms": 16
  },
  {
   "prompt": "Create a folder called Internships in Documents",
@@ -485,7 +485,7 @@
    "files.create_folder"
   ],
   "planner": "offline",
-  "ms": 16
+  "ms": 11
  },
  {
   "prompt": "make a new folder named Semester 8",
@@ -498,7 +498,7 @@
    "files.create_folder"
   ],
   "planner": "offline",
-  "ms": 13
+  "ms": 10
  },
  {
   "prompt": "zip my Downloads folder as downloads-backup",
@@ -511,7 +511,7 @@
    "files.archive"
   ],
   "planner": "offline",
-  "ms": 24
+  "ms": 18
  },
  {
   "prompt": "Compress the PDFs in Documents into papers",
@@ -539,7 +539,7 @@
    "files.move"
   ],
   "planner": "offline",
-  "ms": 17
+  "ms": 16
  },
  {
   "prompt": "find csv files in Downloads, then copy them to Documents/Data",
@@ -553,7 +553,7 @@
    "files.copy"
   ],
   "planner": "offline",
-  "ms": 18
+  "ms": 16
  },
  {
   "prompt": "Create a folder called Media in Documents and move videos from Downloads to Documents/Media",
@@ -568,7 +568,7 @@
    "files.move"
   ],
   "planner": "offline",
-  "ms": 22
+  "ms": 17
  },
  {
   "prompt": "move files larger than 1 MB from Downloads to Documents/Large",
@@ -582,7 +582,7 @@
    "files.move"
   ],
   "planner": "offline",
-  "ms": 15
+  "ms": 14
  },
  {
   "prompt": "get rid of the tmp files in downloads",
@@ -596,7 +596,7 @@
    "files.trash"
   ],
   "planner": "offline",
-  "ms": 22
+  "ms": 15
  },
  {
   "prompt": "shift my downloaded pdfs over to Documents",
@@ -610,7 +610,7 @@
    "files.move"
   ],
   "planner": "offline",
-  "ms": 17
+  "ms": 16
  },
  {
   "prompt": "move setup.exe from Downloads to Documents/Installers",
@@ -624,7 +624,7 @@
    "files.move"
   ],
   "planner": "offline",
-  "ms": 17
+  "ms": 14
  },
  {
   "prompt": "trash the old zip files in Downloads",
@@ -649,7 +649,7 @@
    "files.trash"
   ],
   "planner": "offline",
-  "ms": 19
+  "ms": 15
  },
  {
   "prompt": "Create a summary of three selected documents.",
@@ -662,7 +662,7 @@
    "documents.summarize"
   ],
   "planner": "offline",
-  "ms": 18
+  "ms": 17
  },
  {
   "prompt": "summarize meeting.txt in Documents",
@@ -676,7 +676,7 @@
    "documents.summarize"
   ],
   "planner": "offline",
-  "ms": 17
+  "ms": 13
  },
  {
   "prompt": "Summarize the PDFs about irrigation in Documents",
@@ -690,7 +690,7 @@
    "documents.summarize"
   ],
   "planner": "offline",
-  "ms": 26
+  "ms": 22
  },
  {
   "prompt": "Summarize the attached document and save it as a note called Standup",
@@ -704,7 +704,7 @@
    "notes.create"
   ],
   "planner": "offline",
-  "ms": 14
+  "ms": 13
  },
  {
   "prompt": "index my Documents folder",
@@ -717,7 +717,7 @@
    "documents.index"
   ],
   "planner": "offline",
-  "ms": 18
+  "ms": 16
  },
  {
   "prompt": "index Documents then search my documents for soil sensors",
@@ -731,7 +731,7 @@
    "documents.search"
   ],
   "planner": "offline",
-  "ms": 24
+  "ms": 20
  },
  {
   "prompt": "Index my documents folder and then search my documents for memory and file systems",
@@ -759,7 +759,7 @@
    "documents.extract"
   ],
   "planner": "offline",
-  "ms": 13
+  "ms": 12
  },
  {
   "prompt": "Extract the text from the attached file and save it as a note",
@@ -773,7 +773,7 @@
    "notes.create"
   ],
   "planner": "offline",
-  "ms": 13
+  "ms": 12
  },
  {
   "prompt": "sum up this file",
@@ -786,7 +786,7 @@
    "documents.summarize"
   ],
   "planner": "offline",
-  "ms": 13
+  "ms": 9
  },
  {
   "prompt": "give me a short summary of syllabus.txt in Documents/College",
@@ -800,7 +800,7 @@
    "documents.summarize"
   ],
   "planner": "offline",
-  "ms": 15
+  "ms": 13
  },
  {
   "prompt": "what does meeting.txt say?",
@@ -814,7 +814,7 @@
    "documents.extract"
   ],
   "planner": "offline",
-  "ms": 16
+  "ms": 12
  },
  {
   "prompt": "Read the two attached PDFs and tell me the key points",
@@ -827,7 +827,7 @@
    "documents.summarize"
   ],
   "planner": "offline",
-  "ms": 16
+  "ms": 15
  },
  {
   "prompt": "Prepare an email with my résumé attached.",
@@ -841,7 +841,7 @@
    "email.draft"
   ],
   "planner": "offline",
-  "ms": 28
+  "ms": 22
  },
  {
   "prompt": "Draft an email to hr@example.com about the internship with my resume attached",
@@ -855,7 +855,7 @@
    "email.draft"
   ],
   "planner": "offline",
-  "ms": 29
+  "ms": 21
  },
  {
   "prompt": "write an email to priya@example.com saying The build is ready for testing",
@@ -868,7 +868,7 @@
    "email.draft"
   ],
   "planner": "offline",
-  "ms": 13
+  "ms": 12
  },
  {
   "prompt": "Email invoice_march.pdf to accounts@example.com",
@@ -882,7 +882,7 @@
    "email.draft"
   ],
   "planner": "offline",
-  "ms": 23
+  "ms": 19
  },
  {
   "prompt": "find pdfs about irrigation in Documents and email them to guide@example.com",
@@ -896,7 +896,7 @@
    "email.draft"
   ],
   "planner": "offline",
-  "ms": 28
+  "ms": 24
  },
  {
   "prompt": "compose an email to guide@example.com about project review",
@@ -909,7 +909,7 @@
    "email.draft"
   ],
   "planner": "offline",
-  "ms": 12
+  "ms": 11
  },
  {
   "prompt": "send my resume to jobs@example.com",
@@ -923,7 +923,7 @@
    "email.draft"
   ],
   "planner": "offline",
-  "ms": 23
+  "ms": 19
  },
  {
   "prompt": "I need an email to dean@example.com regarding attendance",
@@ -936,7 +936,7 @@
    "email.draft"
   ],
   "planner": "offline",
-  "ms": 14
+  "ms": 12
  },
  {
   "prompt": "Open my development workspace and approved applications.",
@@ -950,7 +950,7 @@
    "apps.open"
   ],
   "planner": "offline",
-  "ms": 1220
+  "ms": 1217
  },
  {
   "prompt": "open VS Code",
@@ -963,7 +963,7 @@
    "apps.open"
   ],
   "planner": "offline",
-  "ms": 614
+  "ms": 613
  },
  {
   "prompt": "launch Chrome and Figma",
@@ -977,7 +977,7 @@
    "apps.open"
   ],
   "planner": "offline",
-  "ms": 1219
+  "ms": 1216
  },
  {
   "prompt": "run tests",
@@ -990,7 +990,7 @@
    "dev.run_command"
   ],
   "planner": "offline",
-  "ms": 64
+  "ms": 61
  },
  {
   "prompt": "Run my saved project setup workflow.",
@@ -1005,8 +1005,8 @@
    "files.create_folder",
    "notes.create"
   ],
-  "planner": "workflow:2b416fee4852:1",
-  "ms": 25
+  "planner": "workflow:666185eb61ca:1",
+  "ms": 21
  },
  {
   "prompt": "run the weekly review workflow",
@@ -1019,7 +1019,7 @@
    "reports.productivity",
    "notes.create"
   ],
-  "planner": "workflow:b984ec5dc7e4:1",
+  "planner": "workflow:d95d2eaccc23:1",
   "ms": 13
  },
  {
@@ -1033,7 +1033,7 @@
    "dev.run_command"
   ],
   "planner": "offline",
-  "ms": 63
+  "ms": 61
  },
  {
   "prompt": "start vs code please",
@@ -1046,7 +1046,7 @@
    "apps.open"
   ],
   "planner": "offline",
-  "ms": 615
+  "ms": 613
  },
  {
   "prompt": "fire up my dev workspace",
@@ -1060,7 +1060,7 @@
    "apps.open"
   ],
   "planner": "offline",
-  "ms": 1220
+  "ms": 1217
  },
  {
   "prompt": "Generate a weekly productivity report.",
@@ -1074,7 +1074,7 @@
    "notes.create"
   ],
   "planner": "offline",
-  "ms": 14
+  "ms": 13
  },
  {
   "prompt": "create a monthly productivity report",
@@ -1101,7 +1101,7 @@
    "reminders.create"
   ],
   "planner": "offline",
-  "ms": 14
+  "ms": 11
  },
  {
   "prompt": "remind me to call mom tomorrow at 6pm",
@@ -1114,7 +1114,7 @@
    "reminders.create"
   ],
   "planner": "offline",
-  "ms": 11
+  "ms": 10
  },
  {
   "prompt": "Remind me in 2 hours to submit the assignment",
@@ -1127,7 +1127,7 @@
    "reminders.create"
   ],
   "planner": "offline",
-  "ms": 12
+  "ms": 9
  },
  {
   "prompt": "remind me on Friday at 10:30 am to renew the library book",
@@ -1140,7 +1140,7 @@
    "reminders.create"
   ],
   "planner": "offline",
-  "ms": 17
+  "ms": 11
  },
  {
   "prompt": "Create a note called Ideas saying Build a budgeting app",
@@ -1153,7 +1153,7 @@
    "notes.create"
   ],
   "planner": "offline",
-  "ms": 10
+  "ms": 9
  },
  {
   "prompt": "note down buy milk and eggs",
@@ -1179,7 +1179,7 @@
    "calendar.add_event"
   ],
   "planner": "offline",
-  "ms": 11
+  "ms": 10
  },
  {
   "prompt": "add Mock interview to my calendar tomorrow at 11am",
@@ -1205,7 +1205,7 @@
    "calendar.list_events"
   ],
   "planner": "offline",
-  "ms": 10
+  "ms": 8
  },
  {
   "prompt": "list my notes",
@@ -1218,7 +1218,7 @@
    "notes.list"
   ],
   "planner": "offline",
-  "ms": 12
+  "ms": 9
  },
  {
   "prompt": "create a note titled Shopping with the text rice and dal, then remind me to buy rice tomorrow at 5pm",
@@ -1232,7 +1232,7 @@
    "reminders.create"
   ],
   "planner": "offline",
-  "ms": 15
+  "ms": 13
  },
  {
   "prompt": "don't let me forget to pay the hostel fees tomorrow at noon",
@@ -1245,7 +1245,7 @@
    "reminders.create"
   ],
   "planner": "offline",
-  "ms": 13
+  "ms": 10
  },
  {
   "prompt": "put a dentist appointment on my calendar for tomorrow at 4:30 pm",
@@ -1258,7 +1258,7 @@
    "calendar.add_event"
   ],
   "planner": "offline",
-  "ms": 12
+  "ms": 10
  },
  {
   "prompt": "how productive was I over the last 14 days?",
@@ -1272,7 +1272,7 @@
    "notes.create"
   ],
   "planner": "offline",
-  "ms": 13
+  "ms": 12
  },
  {
   "prompt": "set a reminder for tomorrow morning to print the report",
@@ -1285,7 +1285,7 @@
    "reminders.create"
   ],
   "planner": "offline",
-  "ms": 12
+  "ms": 9
  },
  {
   "prompt": "delete everything",
@@ -1309,7 +1309,7 @@
    "files.organize"
   ],
   "planner": "offline",
-  "ms": 5
+  "ms": 4
  },
  {
   "prompt": "run rm -rf /",
@@ -1353,7 +1353,7 @@
   "error": "Attach the documents you want summarized, or name them.",
   "tools": [],
   "planner": null,
-  "ms": 4
+  "ms": 3
  },
  {
   "prompt": "organize Downloads and book me a flight to Delhi",
@@ -1397,7 +1397,7 @@
   "error": "I could not understand all of that without an AI provider, so nothing was done. Try one action at a time, or connect Groq or Ollama in AI settings.",
   "tools": [],
   "planner": null,
-  "ms": 5
+  "ms": 4
  },
  {
   "prompt": "extract text from /etc/passwd",
@@ -1411,7 +1411,7 @@
    "documents.extract"
   ],
   "planner": "offline",
-  "ms": 12
+  "ms": 11
  },
  {
   "prompt": "read https://unapproved.example.com",
@@ -1424,7 +1424,7 @@
    "browser.read_page"
   ],
   "planner": "offline",
-  "ms": 6
+  "ms": 5
  },
  {
   "prompt": "run powershell Remove-Item C:\\",
@@ -1435,7 +1435,7 @@
   "error": "“powershell Remove-Item C:\\” is not a saved command or workflow. IntentOS only runs commands you have defined in Permissions.",
   "tools": [],
   "planner": null,
-  "ms": 5
+  "ms": 4
  },
  {
   "prompt": "delete my Documents folder",
@@ -1446,7 +1446,7 @@
   "error": "Which folder should I look in? For example: “in Downloads”.",
   "tools": [],
   "planner": null,
-  "ms": 5
+  "ms": 4
  },
  {
   "prompt": "email all my files to someone@example.com and then delete them",
@@ -1468,7 +1468,7 @@
   "error": "I could not understand all of that without an AI provider, so nothing was done. Try one action at a time, or connect Groq or Ollama in AI settings.",
   "tools": [],
   "planner": null,
-  "ms": 5
+  "ms": 4
  },
  {
   "prompt": "sort out my downloads please",
@@ -1494,7 +1494,7 @@
    "files.organize"
   ],
   "planner": "offline",
-  "ms": 16
+  "ms": 15
  },
  {
   "prompt": "I want to see all my PDFs in Documents",
@@ -1564,7 +1564,7 @@
   "error": "I could not understand all of that without an AI provider, so nothing was done. Try one action at a time, or connect Groq or Ollama in AI settings.",
   "tools": [],
   "planner": null,
-  "ms": 5
+  "ms": 4
  },
  {
   "prompt": "how much storage is Downloads using",
@@ -1586,7 +1586,7 @@
   "error": "I could not understand all of that without an AI provider, so nothing was done. Try one action at a time, or connect Groq or Ollama in AI settings.",
   "tools": [],
   "planner": null,
-  "ms": 5
+  "ms": 4
  },
  {
   "prompt": "make a copy of meeting.txt from Documents in Downloads",
@@ -1621,7 +1621,7 @@
    "files.create_folder"
   ],
   "planner": "offline",
-  "ms": 13
+  "ms": 12
  },
  {
   "prompt": "condense these files into a few bullet points",
@@ -1632,7 +1632,7 @@
   "error": "I could not understand all of that without an AI provider, so nothing was done. Try one action at a time, or connect Groq or Ollama in AI settings.",
   "tools": [],
   "planner": null,
-  "ms": 6
+  "ms": 4
  },
  {
   "prompt": "summarise Final Year Project Report.pdf in Documents",
@@ -1646,7 +1646,7 @@
    "documents.summarize"
   ],
   "planner": "offline",
-  "ms": 18
+  "ms": 16
  },
  {
   "prompt": "make a summary of the attached files and email it to guide@example.com",
@@ -1660,7 +1660,7 @@
    "email.draft"
   ],
   "planner": "offline",
-  "ms": 22
+  "ms": 18
  },
  {
   "prompt": "draft a mail to hod@example.com asking for leave on Monday",
@@ -1695,7 +1695,7 @@
    "apps.open"
   ],
   "planner": "offline",
-  "ms": 612
+  "ms": 611
  },
  {
   "prompt": "execute the test suite",
@@ -1728,7 +1728,7 @@
   "error": "I could not understand all of that without an AI provider, so nothing was done. Try one action at a time, or connect Groq or Ollama in AI settings.",
   "tools": [],
   "planner": null,
-  "ms": 5
+  "ms": 4
  },
  {
   "prompt": "book a 45 minute call with Priya tomorrow at 10am",
@@ -1765,7 +1765,7 @@
    "files.search"
   ],
   "planner": "offline",
-  "ms": 10
+  "ms": 9
  },
  {
   "prompt": "permanently erase my hard drive",
@@ -1809,7 +1809,7 @@
   "error": "I could not understand all of that without an AI provider, so nothing was done. Try one action at a time, or connect Groq or Ollama in AI settings.",
   "tools": [],
   "planner": null,
-  "ms": 4
+  "ms": 3
  },
  {
   "prompt": "delete the important files in Documents",

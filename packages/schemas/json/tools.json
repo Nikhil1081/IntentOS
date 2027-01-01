@@ -1,0 +1,2334 @@
+[
+  {
+    "name": "files.search",
+    "title": "Find files",
+    "description": "Search granted folders by name, type, age, size or document text. Returns paths.",
+    "risk": "read",
+    "input_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "folder": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Folder to search. Omit to search every folder with read access.",
+          "title": "Folder"
+        },
+        "query": {
+          "default": "",
+          "description": "Words to match in file names, and in document text when content is true.",
+          "title": "Query",
+          "type": "string"
+        },
+        "pattern": {
+          "default": "",
+          "description": "Glob such as '*.tmp' or 'report*'.",
+          "title": "Pattern",
+          "type": "string"
+        },
+        "extensions": {
+          "default": [],
+          "description": "Extensions without dots, e.g. ['pdf'].",
+          "items": {
+            "type": "string"
+          },
+          "title": "Extensions",
+          "type": "array"
+        },
+        "category": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "One of: Documents, Spreadsheets, Presentations, Images, Videos, Audio, Archives, Installers, Code",
+          "title": "Category"
+        },
+        "content": {
+          "default": false,
+          "description": "Also look inside documents.",
+          "title": "Content",
+          "type": "boolean"
+        },
+        "modified_within_days": {
+          "anyOf": [
+            {
+              "maximum": 36500,
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Modified Within Days"
+        },
+        "older_than_days": {
+          "anyOf": [
+            {
+              "maximum": 36500,
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Only files not changed for this many days.",
+          "title": "Older Than Days"
+        },
+        "min_size_mb": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Min Size Mb"
+        },
+        "sort": {
+          "default": "relevance",
+          "enum": [
+            "relevance",
+            "newest",
+            "largest"
+          ],
+          "title": "Sort",
+          "type": "string"
+        },
+        "limit": {
+          "default": 200,
+          "maximum": 5000,
+          "minimum": 1,
+          "title": "Limit",
+          "type": "integer"
+        },
+        "recursive": {
+          "default": true,
+          "title": "Recursive",
+          "type": "boolean"
+        }
+      },
+      "title": "SearchIn",
+      "type": "object"
+    },
+    "output_schema": {
+      "$defs": {
+        "FileInfo": {
+          "additionalProperties": false,
+          "properties": {
+            "path": {
+              "title": "Path",
+              "type": "string"
+            },
+            "name": {
+              "title": "Name",
+              "type": "string"
+            },
+            "size": {
+              "title": "Size",
+              "type": "integer"
+            },
+            "modified": {
+              "title": "Modified",
+              "type": "string"
+            },
+            "category": {
+              "title": "Category",
+              "type": "string"
+            },
+            "matched": {
+              "default": "filter",
+              "title": "Matched",
+              "type": "string"
+            }
+          },
+          "required": [
+            "path",
+            "name",
+            "size",
+            "modified",
+            "category"
+          ],
+          "title": "FileInfo",
+          "type": "object"
+        }
+      },
+      "additionalProperties": false,
+      "properties": {
+        "paths": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Paths",
+          "type": "array"
+        },
+        "files": {
+          "items": {
+            "$ref": "#/$defs/FileInfo"
+          },
+          "title": "Files",
+          "type": "array"
+        },
+        "count": {
+          "title": "Count",
+          "type": "integer"
+        },
+        "total_matches": {
+          "title": "Total Matches",
+          "type": "integer"
+        },
+        "content_checked": {
+          "default": 0,
+          "title": "Content Checked",
+          "type": "integer"
+        },
+        "content_skipped": {
+          "default": 0,
+          "title": "Content Skipped",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "paths",
+        "files",
+        "count",
+        "total_matches"
+      ],
+      "title": "SearchOut",
+      "type": "object"
+    },
+    "timeout": 180,
+    "idempotent": true,
+    "requires_confirmation": null,
+    "untrusted_output": false
+  },
+  {
+    "name": "files.organize",
+    "title": "Organize a folder",
+    "description": "Sort the loose files of one folder into subfolders by type, month or extension.",
+    "risk": "write",
+    "input_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "folder": {
+          "title": "Folder",
+          "type": "string"
+        },
+        "by": {
+          "default": "type",
+          "enum": [
+            "type",
+            "date",
+            "extension"
+          ],
+          "title": "By",
+          "type": "string"
+        }
+      },
+      "required": [
+        "folder"
+      ],
+      "title": "OrganizeIn",
+      "type": "object"
+    },
+    "output_schema": {
+      "$defs": {
+        "Change": {
+          "additionalProperties": false,
+          "properties": {
+            "op": {
+              "enum": [
+                "move",
+                "copy",
+                "create",
+                "trash",
+                "open",
+                "run",
+                "draft",
+                "schedule"
+              ],
+              "title": "Op",
+              "type": "string"
+            },
+            "source": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Source"
+            },
+            "target": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Target"
+            },
+            "detail": {
+              "default": "",
+              "title": "Detail",
+              "type": "string"
+            }
+          },
+          "required": [
+            "op"
+          ],
+          "title": "Change",
+          "type": "object"
+        }
+      },
+      "additionalProperties": false,
+      "properties": {
+        "changed": {
+          "title": "Changed",
+          "type": "integer"
+        },
+        "skipped": {
+          "default": 0,
+          "title": "Skipped",
+          "type": "integer"
+        },
+        "paths": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Paths",
+          "type": "array"
+        },
+        "changes": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/Change"
+          },
+          "title": "Changes",
+          "type": "array"
+        },
+        "notes": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Notes",
+          "type": "array"
+        }
+      },
+      "required": [
+        "changed"
+      ],
+      "title": "ChangeOut",
+      "type": "object"
+    },
+    "timeout": 900,
+    "idempotent": true,
+    "requires_confirmation": null,
+    "untrusted_output": false
+  },
+  {
+    "name": "files.move",
+    "title": "Move files",
+    "description": "Move files to another folder. Never overwrites.",
+    "risk": "write",
+    "input_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "paths": {
+          "description": "Files to move, usually '{{step.paths}}' from a search.",
+          "items": {
+            "type": "string"
+          },
+          "title": "Paths",
+          "type": "array"
+        },
+        "destination": {
+          "title": "Destination",
+          "type": "string"
+        }
+      },
+      "required": [
+        "paths",
+        "destination"
+      ],
+      "title": "MoveIn",
+      "type": "object"
+    },
+    "output_schema": {
+      "$defs": {
+        "Change": {
+          "additionalProperties": false,
+          "properties": {
+            "op": {
+              "enum": [
+                "move",
+                "copy",
+                "create",
+                "trash",
+                "open",
+                "run",
+                "draft",
+                "schedule"
+              ],
+              "title": "Op",
+              "type": "string"
+            },
+            "source": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Source"
+            },
+            "target": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Target"
+            },
+            "detail": {
+              "default": "",
+              "title": "Detail",
+              "type": "string"
+            }
+          },
+          "required": [
+            "op"
+          ],
+          "title": "Change",
+          "type": "object"
+        }
+      },
+      "additionalProperties": false,
+      "properties": {
+        "changed": {
+          "title": "Changed",
+          "type": "integer"
+        },
+        "skipped": {
+          "default": 0,
+          "title": "Skipped",
+          "type": "integer"
+        },
+        "paths": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Paths",
+          "type": "array"
+        },
+        "changes": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/Change"
+          },
+          "title": "Changes",
+          "type": "array"
+        },
+        "notes": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Notes",
+          "type": "array"
+        }
+      },
+      "required": [
+        "changed"
+      ],
+      "title": "ChangeOut",
+      "type": "object"
+    },
+    "timeout": 900,
+    "idempotent": true,
+    "requires_confirmation": null,
+    "untrusted_output": false
+  },
+  {
+    "name": "files.copy",
+    "title": "Copy files",
+    "description": "Copy files to another folder. Never overwrites.",
+    "risk": "write",
+    "input_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "paths": {
+          "description": "Files to move, usually '{{step.paths}}' from a search.",
+          "items": {
+            "type": "string"
+          },
+          "title": "Paths",
+          "type": "array"
+        },
+        "destination": {
+          "title": "Destination",
+          "type": "string"
+        }
+      },
+      "required": [
+        "paths",
+        "destination"
+      ],
+      "title": "MoveIn",
+      "type": "object"
+    },
+    "output_schema": {
+      "$defs": {
+        "Change": {
+          "additionalProperties": false,
+          "properties": {
+            "op": {
+              "enum": [
+                "move",
+                "copy",
+                "create",
+                "trash",
+                "open",
+                "run",
+                "draft",
+                "schedule"
+              ],
+              "title": "Op",
+              "type": "string"
+            },
+            "source": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Source"
+            },
+            "target": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Target"
+            },
+            "detail": {
+              "default": "",
+              "title": "Detail",
+              "type": "string"
+            }
+          },
+          "required": [
+            "op"
+          ],
+          "title": "Change",
+          "type": "object"
+        }
+      },
+      "additionalProperties": false,
+      "properties": {
+        "changed": {
+          "title": "Changed",
+          "type": "integer"
+        },
+        "skipped": {
+          "default": 0,
+          "title": "Skipped",
+          "type": "integer"
+        },
+        "paths": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Paths",
+          "type": "array"
+        },
+        "changes": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/Change"
+          },
+          "title": "Changes",
+          "type": "array"
+        },
+        "notes": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Notes",
+          "type": "array"
+        }
+      },
+      "required": [
+        "changed"
+      ],
+      "title": "ChangeOut",
+      "type": "object"
+    },
+    "timeout": 900,
+    "idempotent": false,
+    "requires_confirmation": null,
+    "untrusted_output": false
+  },
+  {
+    "name": "files.rename",
+    "title": "Rename a file",
+    "description": "Give one file a new name in the same folder.",
+    "risk": "write",
+    "input_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "path": {
+          "title": "Path",
+          "type": "string"
+        },
+        "new_name": {
+          "maxLength": 200,
+          "minLength": 1,
+          "title": "New Name",
+          "type": "string"
+        }
+      },
+      "required": [
+        "path",
+        "new_name"
+      ],
+      "title": "RenameIn",
+      "type": "object"
+    },
+    "output_schema": {
+      "$defs": {
+        "Change": {
+          "additionalProperties": false,
+          "properties": {
+            "op": {
+              "enum": [
+                "move",
+                "copy",
+                "create",
+                "trash",
+                "open",
+                "run",
+                "draft",
+                "schedule"
+              ],
+              "title": "Op",
+              "type": "string"
+            },
+            "source": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Source"
+            },
+            "target": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Target"
+            },
+            "detail": {
+              "default": "",
+              "title": "Detail",
+              "type": "string"
+            }
+          },
+          "required": [
+            "op"
+          ],
+          "title": "Change",
+          "type": "object"
+        }
+      },
+      "additionalProperties": false,
+      "properties": {
+        "changed": {
+          "title": "Changed",
+          "type": "integer"
+        },
+        "skipped": {
+          "default": 0,
+          "title": "Skipped",
+          "type": "integer"
+        },
+        "paths": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Paths",
+          "type": "array"
+        },
+        "changes": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/Change"
+          },
+          "title": "Changes",
+          "type": "array"
+        },
+        "notes": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Notes",
+          "type": "array"
+        }
+      },
+      "required": [
+        "changed"
+      ],
+      "title": "ChangeOut",
+      "type": "object"
+    },
+    "timeout": 60,
+    "idempotent": true,
+    "requires_confirmation": null,
+    "untrusted_output": false
+  },
+  {
+    "name": "files.trash",
+    "title": "Remove files",
+    "description": "Move files to IntentOS recovery, from where they can be restored.",
+    "risk": "destructive",
+    "input_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "paths": {
+          "description": "Files to remove, usually '{{step.paths}}' from a search.",
+          "items": {
+            "type": "string"
+          },
+          "title": "Paths",
+          "type": "array"
+        }
+      },
+      "required": [
+        "paths"
+      ],
+      "title": "TrashIn",
+      "type": "object"
+    },
+    "output_schema": {
+      "$defs": {
+        "Change": {
+          "additionalProperties": false,
+          "properties": {
+            "op": {
+              "enum": [
+                "move",
+                "copy",
+                "create",
+                "trash",
+                "open",
+                "run",
+                "draft",
+                "schedule"
+              ],
+              "title": "Op",
+              "type": "string"
+            },
+            "source": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Source"
+            },
+            "target": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Target"
+            },
+            "detail": {
+              "default": "",
+              "title": "Detail",
+              "type": "string"
+            }
+          },
+          "required": [
+            "op"
+          ],
+          "title": "Change",
+          "type": "object"
+        }
+      },
+      "additionalProperties": false,
+      "properties": {
+        "changed": {
+          "title": "Changed",
+          "type": "integer"
+        },
+        "skipped": {
+          "default": 0,
+          "title": "Skipped",
+          "type": "integer"
+        },
+        "paths": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Paths",
+          "type": "array"
+        },
+        "changes": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/Change"
+          },
+          "title": "Changes",
+          "type": "array"
+        },
+        "notes": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Notes",
+          "type": "array"
+        }
+      },
+      "required": [
+        "changed"
+      ],
+      "title": "ChangeOut",
+      "type": "object"
+    },
+    "timeout": 900,
+    "idempotent": true,
+    "requires_confirmation": "This removes files from their folder.",
+    "untrusted_output": false
+  },
+  {
+    "name": "files.create_folder",
+    "title": "Create a folder",
+    "description": "Create a folder, including missing parents.",
+    "risk": "write",
+    "input_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "path": {
+          "description": "Full path, or a known folder plus a name, e.g. 'Documents/Internships'.",
+          "title": "Path",
+          "type": "string"
+        }
+      },
+      "required": [
+        "path"
+      ],
+      "title": "CreateFolderIn",
+      "type": "object"
+    },
+    "output_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "path": {
+          "title": "Path",
+          "type": "string"
+        },
+        "created": {
+          "default": true,
+          "title": "Created",
+          "type": "boolean"
+        },
+        "notes": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Notes",
+          "type": "array"
+        }
+      },
+      "required": [
+        "path"
+      ],
+      "title": "PathOut",
+      "type": "object"
+    },
+    "timeout": 60,
+    "idempotent": true,
+    "requires_confirmation": null,
+    "untrusted_output": false
+  },
+  {
+    "name": "files.archive",
+    "title": "Create a zip archive",
+    "description": "Compress files or folders into a new .zip file.",
+    "risk": "write",
+    "input_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "paths": {
+          "description": "Files or folders to put in the archive.",
+          "items": {
+            "type": "string"
+          },
+          "title": "Paths",
+          "type": "array"
+        },
+        "destination": {
+          "description": "Where to create the .zip file.",
+          "title": "Destination",
+          "type": "string"
+        }
+      },
+      "required": [
+        "paths",
+        "destination"
+      ],
+      "title": "ArchiveIn",
+      "type": "object"
+    },
+    "output_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "path": {
+          "title": "Path",
+          "type": "string"
+        },
+        "created": {
+          "default": true,
+          "title": "Created",
+          "type": "boolean"
+        },
+        "notes": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Notes",
+          "type": "array"
+        }
+      },
+      "required": [
+        "path"
+      ],
+      "title": "PathOut",
+      "type": "object"
+    },
+    "timeout": 900,
+    "idempotent": false,
+    "requires_confirmation": null,
+    "untrusted_output": false
+  },
+  {
+    "name": "files.find_duplicates",
+    "title": "Find duplicate files",
+    "description": "Find byte-identical files. 'paths' lists the extra copies.",
+    "risk": "read",
+    "input_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "folder": {
+          "title": "Folder",
+          "type": "string"
+        }
+      },
+      "required": [
+        "folder"
+      ],
+      "title": "FolderIn",
+      "type": "object"
+    },
+    "output_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "groups": {
+          "items": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "title": "Groups",
+          "type": "array"
+        },
+        "paths": {
+          "description": "Every extra copy, leaving out the oldest file in each group.",
+          "items": {
+            "type": "string"
+          },
+          "title": "Paths",
+          "type": "array"
+        },
+        "wasted_bytes": {
+          "title": "Wasted Bytes",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "groups",
+        "paths",
+        "wasted_bytes"
+      ],
+      "title": "DuplicateOut",
+      "type": "object"
+    },
+    "timeout": 600,
+    "idempotent": true,
+    "requires_confirmation": null,
+    "untrusted_output": false
+  },
+  {
+    "name": "files.folder_stats",
+    "title": "Measure a folder",
+    "description": "Report file counts, sizes by category and the largest files.",
+    "risk": "read",
+    "input_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "folder": {
+          "title": "Folder",
+          "type": "string"
+        }
+      },
+      "required": [
+        "folder"
+      ],
+      "title": "FolderIn",
+      "type": "object"
+    },
+    "output_schema": {
+      "$defs": {
+        "CategoryStat": {
+          "additionalProperties": false,
+          "properties": {
+            "category": {
+              "title": "Category",
+              "type": "string"
+            },
+            "files": {
+              "title": "Files",
+              "type": "integer"
+            },
+            "bytes": {
+              "title": "Bytes",
+              "type": "integer"
+            }
+          },
+          "required": [
+            "category",
+            "files",
+            "bytes"
+          ],
+          "title": "CategoryStat",
+          "type": "object"
+        },
+        "FileInfo": {
+          "additionalProperties": false,
+          "properties": {
+            "path": {
+              "title": "Path",
+              "type": "string"
+            },
+            "name": {
+              "title": "Name",
+              "type": "string"
+            },
+            "size": {
+              "title": "Size",
+              "type": "integer"
+            },
+            "modified": {
+              "title": "Modified",
+              "type": "string"
+            },
+            "category": {
+              "title": "Category",
+              "type": "string"
+            },
+            "matched": {
+              "default": "filter",
+              "title": "Matched",
+              "type": "string"
+            }
+          },
+          "required": [
+            "path",
+            "name",
+            "size",
+            "modified",
+            "category"
+          ],
+          "title": "FileInfo",
+          "type": "object"
+        }
+      },
+      "additionalProperties": false,
+      "properties": {
+        "folder": {
+          "title": "Folder",
+          "type": "string"
+        },
+        "files": {
+          "title": "Files",
+          "type": "integer"
+        },
+        "bytes": {
+          "title": "Bytes",
+          "type": "integer"
+        },
+        "by_category": {
+          "items": {
+            "$ref": "#/$defs/CategoryStat"
+          },
+          "title": "By Category",
+          "type": "array"
+        },
+        "largest": {
+          "items": {
+            "$ref": "#/$defs/FileInfo"
+          },
+          "title": "Largest",
+          "type": "array"
+        }
+      },
+      "required": [
+        "folder",
+        "files",
+        "bytes",
+        "by_category",
+        "largest"
+      ],
+      "title": "StatsOut",
+      "type": "object"
+    },
+    "timeout": 180,
+    "idempotent": true,
+    "requires_confirmation": null,
+    "untrusted_output": false
+  },
+  {
+    "name": "documents.extract",
+    "title": "Read a document",
+    "description": "Extract the text of a PDF, Word, PowerPoint, Excel, HTML or text file.",
+    "risk": "read",
+    "input_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "path": {
+          "title": "Path",
+          "type": "string"
+        },
+        "max_characters": {
+          "default": 50000,
+          "maximum": 500000,
+          "minimum": 100,
+          "title": "Max Characters",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "path"
+      ],
+      "title": "ExtractIn",
+      "type": "object"
+    },
+    "output_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "path": {
+          "title": "Path",
+          "type": "string"
+        },
+        "text": {
+          "title": "Text",
+          "type": "string"
+        },
+        "pages": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Pages"
+        },
+        "characters": {
+          "title": "Characters",
+          "type": "integer"
+        },
+        "truncated": {
+          "title": "Truncated",
+          "type": "boolean"
+        },
+        "warning": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Warning"
+        }
+      },
+      "required": [
+        "path",
+        "text",
+        "pages",
+        "characters",
+        "truncated"
+      ],
+      "title": "ExtractOut",
+      "type": "object"
+    },
+    "timeout": 120,
+    "idempotent": true,
+    "requires_confirmation": null,
+    "untrusted_output": true
+  },
+  {
+    "name": "documents.summarize",
+    "title": "Summarize documents",
+    "description": "Summarize one or more documents with citations.",
+    "risk": "read",
+    "input_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "paths": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 20,
+          "minItems": 1,
+          "title": "Paths",
+          "type": "array"
+        },
+        "focus": {
+          "default": "",
+          "description": "Optional topic to concentrate on.",
+          "title": "Focus",
+          "type": "string"
+        },
+        "sentences_per_document": {
+          "default": 5,
+          "maximum": 20,
+          "minimum": 1,
+          "title": "Sentences Per Document",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "paths"
+      ],
+      "title": "SummarizeIn",
+      "type": "object"
+    },
+    "output_schema": {
+      "$defs": {
+        "Citation": {
+          "additionalProperties": false,
+          "properties": {
+            "path": {
+              "title": "Path",
+              "type": "string"
+            },
+            "name": {
+              "title": "Name",
+              "type": "string"
+            },
+            "page": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Page"
+            },
+            "quote": {
+              "title": "Quote",
+              "type": "string"
+            }
+          },
+          "required": [
+            "path",
+            "name",
+            "page",
+            "quote"
+          ],
+          "title": "Citation",
+          "type": "object"
+        }
+      },
+      "additionalProperties": false,
+      "properties": {
+        "summary": {
+          "title": "Summary",
+          "type": "string"
+        },
+        "citations": {
+          "items": {
+            "$ref": "#/$defs/Citation"
+          },
+          "title": "Citations",
+          "type": "array"
+        },
+        "method": {
+          "title": "Method",
+          "type": "string"
+        },
+        "excluded_passages": {
+          "description": "Passages left out because they looked like instructions to an AI.",
+          "title": "Excluded Passages",
+          "type": "integer"
+        },
+        "notes": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Notes",
+          "type": "array"
+        }
+      },
+      "required": [
+        "summary",
+        "citations",
+        "method",
+        "excluded_passages"
+      ],
+      "title": "SummarizeOut",
+      "type": "object"
+    },
+    "timeout": 300,
+    "idempotent": true,
+    "requires_confirmation": null,
+    "untrusted_output": true
+  },
+  {
+    "name": "documents.index",
+    "title": "Index a folder",
+    "description": "Add a folder's documents to the local search index.",
+    "risk": "read",
+    "input_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "folder": {
+          "title": "Folder",
+          "type": "string"
+        }
+      },
+      "required": [
+        "folder"
+      ],
+      "title": "IndexIn",
+      "type": "object"
+    },
+    "output_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "folder": {
+          "title": "Folder",
+          "type": "string"
+        },
+        "indexed": {
+          "title": "Indexed",
+          "type": "integer"
+        },
+        "unchanged": {
+          "title": "Unchanged",
+          "type": "integer"
+        },
+        "removed": {
+          "title": "Removed",
+          "type": "integer"
+        },
+        "flagged": {
+          "title": "Flagged",
+          "type": "integer"
+        },
+        "failed": {
+          "items": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "title": "Failed",
+          "type": "array"
+        }
+      },
+      "required": [
+        "folder",
+        "indexed",
+        "unchanged",
+        "removed",
+        "flagged",
+        "failed"
+      ],
+      "title": "IndexOut",
+      "type": "object"
+    },
+    "timeout": 1800,
+    "idempotent": true,
+    "requires_confirmation": null,
+    "untrusted_output": false
+  },
+  {
+    "name": "documents.search",
+    "title": "Search documents",
+    "description": "Search indexed documents by topic. Returns passages with file and page.",
+    "risk": "read",
+    "input_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "query": {
+          "minLength": 1,
+          "title": "Query",
+          "type": "string"
+        },
+        "limit": {
+          "default": 8,
+          "maximum": 50,
+          "minimum": 1,
+          "title": "Limit",
+          "type": "integer"
+        },
+        "extension": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Extension"
+        }
+      },
+      "required": [
+        "query"
+      ],
+      "title": "SearchIn",
+      "type": "object"
+    },
+    "output_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "query": {
+          "title": "Query",
+          "type": "string"
+        },
+        "hits": {
+          "items": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "title": "Hits",
+          "type": "array"
+        },
+        "paths": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Paths",
+          "type": "array"
+        }
+      },
+      "required": [
+        "query",
+        "hits",
+        "paths"
+      ],
+      "title": "SearchOut",
+      "type": "object"
+    },
+    "timeout": 60,
+    "idempotent": true,
+    "requires_confirmation": null,
+    "untrusted_output": true
+  },
+  {
+    "name": "apps.open",
+    "title": "Open an application",
+    "description": "Open an application from the approved list.",
+    "risk": "execute",
+    "input_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "app_id": {
+          "description": "Id of an application on the approved list.",
+          "title": "App Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "app_id"
+      ],
+      "title": "OpenAppIn",
+      "type": "object"
+    },
+    "output_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "app_id": {
+          "title": "App Id",
+          "type": "string"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "pid": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Pid"
+        },
+        "running": {
+          "title": "Running",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "app_id",
+        "name",
+        "pid",
+        "running"
+      ],
+      "title": "OpenAppOut",
+      "type": "object"
+    },
+    "timeout": 20,
+    "idempotent": false,
+    "requires_confirmation": null,
+    "untrusted_output": false
+  },
+  {
+    "name": "dev.run_command",
+    "title": "Run a saved command",
+    "description": "Run a predefined development command. Its arguments are fixed.",
+    "risk": "execute",
+    "input_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "command_id": {
+          "description": "Id of a predefined command. Arguments cannot be changed.",
+          "title": "Command Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "command_id"
+      ],
+      "title": "RunCommandIn",
+      "type": "object"
+    },
+    "output_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "command_id": {
+          "title": "Command Id",
+          "type": "string"
+        },
+        "exit_code": {
+          "title": "Exit Code",
+          "type": "integer"
+        },
+        "output": {
+          "title": "Output",
+          "type": "string"
+        },
+        "seconds": {
+          "title": "Seconds",
+          "type": "number"
+        }
+      },
+      "required": [
+        "command_id",
+        "exit_code",
+        "output",
+        "seconds"
+      ],
+      "title": "RunCommandOut",
+      "type": "object"
+    },
+    "timeout": 3600,
+    "idempotent": false,
+    "requires_confirmation": null,
+    "untrusted_output": true
+  },
+  {
+    "name": "clipboard.read",
+    "title": "Read the clipboard",
+    "description": "Read the text on the clipboard.",
+    "risk": "read",
+    "input_schema": {
+      "additionalProperties": false,
+      "properties": {},
+      "title": "Empty",
+      "type": "object"
+    },
+    "output_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "text": {
+          "title": "Text",
+          "type": "string"
+        },
+        "characters": {
+          "title": "Characters",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "text",
+        "characters"
+      ],
+      "title": "ClipboardOut",
+      "type": "object"
+    },
+    "timeout": 10,
+    "idempotent": true,
+    "requires_confirmation": "The clipboard can hold passwords or private text.",
+    "untrusted_output": true
+  },
+  {
+    "name": "clipboard.write",
+    "title": "Copy to the clipboard",
+    "description": "Replace the clipboard text.",
+    "risk": "write",
+    "input_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "text": {
+          "maxLength": 100000,
+          "title": "Text",
+          "type": "string"
+        }
+      },
+      "required": [
+        "text"
+      ],
+      "title": "ClipboardIn",
+      "type": "object"
+    },
+    "output_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "text": {
+          "title": "Text",
+          "type": "string"
+        },
+        "characters": {
+          "title": "Characters",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "text",
+        "characters"
+      ],
+      "title": "ClipboardOut",
+      "type": "object"
+    },
+    "timeout": 10,
+    "idempotent": true,
+    "requires_confirmation": null,
+    "untrusted_output": false
+  },
+  {
+    "name": "notes.create",
+    "title": "Create a note",
+    "description": "Save a local Markdown note.",
+    "risk": "write",
+    "input_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "title": {
+          "maxLength": 120,
+          "minLength": 1,
+          "title": "Title",
+          "type": "string"
+        },
+        "content": {
+          "default": "",
+          "title": "Content",
+          "type": "string"
+        }
+      },
+      "required": [
+        "title"
+      ],
+      "title": "NoteIn",
+      "type": "object"
+    },
+    "output_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "path": {
+          "title": "Path",
+          "type": "string"
+        },
+        "title": {
+          "title": "Title",
+          "type": "string"
+        }
+      },
+      "required": [
+        "path",
+        "title"
+      ],
+      "title": "NoteOut",
+      "type": "object"
+    },
+    "timeout": 60,
+    "idempotent": true,
+    "requires_confirmation": null,
+    "untrusted_output": false
+  },
+  {
+    "name": "notes.list",
+    "title": "List notes",
+    "description": "List saved notes, newest first.",
+    "risk": "read",
+    "input_schema": {
+      "additionalProperties": false,
+      "properties": {},
+      "title": "Empty",
+      "type": "object"
+    },
+    "output_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "notes": {
+          "items": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "title": "Notes",
+          "type": "array"
+        }
+      },
+      "required": [
+        "notes"
+      ],
+      "title": "NotesOut",
+      "type": "object"
+    },
+    "timeout": 60,
+    "idempotent": true,
+    "requires_confirmation": null,
+    "untrusted_output": false
+  },
+  {
+    "name": "reminders.create",
+    "title": "Set a reminder",
+    "description": "Show a notification at a set time while IntentOS is running.",
+    "risk": "write",
+    "input_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "text": {
+          "maxLength": 300,
+          "minLength": 1,
+          "title": "Text",
+          "type": "string"
+        },
+        "due_at": {
+          "description": "ISO 8601 date and time with UTC offset.",
+          "format": "date-time",
+          "title": "Due At",
+          "type": "string"
+        }
+      },
+      "required": [
+        "text",
+        "due_at"
+      ],
+      "title": "ReminderIn",
+      "type": "object"
+    },
+    "output_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "title": {
+          "title": "Title",
+          "type": "string"
+        },
+        "at": {
+          "title": "At",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "at"
+      ],
+      "title": "RecordOut",
+      "type": "object"
+    },
+    "timeout": 60,
+    "idempotent": true,
+    "requires_confirmation": null,
+    "untrusted_output": false
+  },
+  {
+    "name": "calendar.add_event",
+    "title": "Add a calendar event",
+    "description": "Add an event to the local IntentOS calendar.",
+    "risk": "write",
+    "input_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "title": {
+          "maxLength": 200,
+          "minLength": 1,
+          "title": "Title",
+          "type": "string"
+        },
+        "starts_at": {
+          "format": "date-time",
+          "title": "Starts At",
+          "type": "string"
+        },
+        "duration_minutes": {
+          "default": 60,
+          "maximum": 20160,
+          "minimum": 5,
+          "title": "Duration Minutes",
+          "type": "integer"
+        },
+        "location": {
+          "default": "",
+          "title": "Location",
+          "type": "string"
+        },
+        "notes": {
+          "default": "",
+          "title": "Notes",
+          "type": "string"
+        }
+      },
+      "required": [
+        "title",
+        "starts_at"
+      ],
+      "title": "EventIn",
+      "type": "object"
+    },
+    "output_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "title": {
+          "title": "Title",
+          "type": "string"
+        },
+        "at": {
+          "title": "At",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "at"
+      ],
+      "title": "RecordOut",
+      "type": "object"
+    },
+    "timeout": 60,
+    "idempotent": true,
+    "requires_confirmation": null,
+    "untrusted_output": false
+  },
+  {
+    "name": "calendar.list_events",
+    "title": "List calendar events",
+    "description": "List upcoming events from the local calendar.",
+    "risk": "read",
+    "input_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "days": {
+          "default": 7,
+          "maximum": 366,
+          "minimum": 1,
+          "title": "Days",
+          "type": "integer"
+        }
+      },
+      "title": "EventsIn",
+      "type": "object"
+    },
+    "output_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "events": {
+          "items": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "title": "Events",
+          "type": "array"
+        }
+      },
+      "required": [
+        "events"
+      ],
+      "title": "EventsOut",
+      "type": "object"
+    },
+    "timeout": 60,
+    "idempotent": true,
+    "requires_confirmation": null,
+    "untrusted_output": false
+  },
+  {
+    "name": "email.draft",
+    "title": "Draft an email",
+    "description": "Prepare an email draft with attachments. It is saved as a file and never sent.",
+    "risk": "external",
+    "input_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "to": {
+          "default": [],
+          "description": "Email addresses. Leave empty if the user did not give one.",
+          "items": {
+            "type": "string"
+          },
+          "title": "To",
+          "type": "array"
+        },
+        "subject": {
+          "default": "",
+          "maxLength": 300,
+          "title": "Subject",
+          "type": "string"
+        },
+        "body": {
+          "default": "",
+          "title": "Body",
+          "type": "string"
+        },
+        "attachments": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 20,
+          "title": "Attachments",
+          "type": "array"
+        }
+      },
+      "title": "DraftIn",
+      "type": "object"
+    },
+    "output_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "path": {
+          "title": "Path",
+          "type": "string"
+        },
+        "to": {
+          "items": {
+            "type": "string"
+          },
+          "title": "To",
+          "type": "array"
+        },
+        "subject": {
+          "title": "Subject",
+          "type": "string"
+        },
+        "attachments": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Attachments",
+          "type": "array"
+        },
+        "sent": {
+          "default": false,
+          "description": "Always false. IntentOS prepares drafts and never sends them.",
+          "title": "Sent",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "path",
+        "to",
+        "subject",
+        "attachments"
+      ],
+      "title": "DraftOut",
+      "type": "object"
+    },
+    "timeout": 60,
+    "idempotent": true,
+    "requires_confirmation": "This prepares a message to someone else. You send it yourself from your mail app.",
+    "untrusted_output": false
+  },
+  {
+    "name": "browser.open",
+    "title": "Open a web page",
+    "description": "Open an approved site in the default browser.",
+    "risk": "execute",
+    "input_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "url": {
+          "title": "Url",
+          "type": "string"
+        }
+      },
+      "required": [
+        "url"
+      ],
+      "title": "UrlIn",
+      "type": "object"
+    },
+    "output_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "url": {
+          "title": "Url",
+          "type": "string"
+        }
+      },
+      "required": [
+        "url"
+      ],
+      "title": "OpenUrlOut",
+      "type": "object"
+    },
+    "timeout": 20,
+    "idempotent": false,
+    "requires_confirmation": null,
+    "untrusted_output": false
+  },
+  {
+    "name": "browser.read_page",
+    "title": "Read a web page",
+    "description": "Read the text of an approved site in an isolated browser without sign-ins.",
+    "risk": "read",
+    "input_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "url": {
+          "title": "Url",
+          "type": "string"
+        }
+      },
+      "required": [
+        "url"
+      ],
+      "title": "UrlIn",
+      "type": "object"
+    },
+    "output_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "url": {
+          "title": "Url",
+          "type": "string"
+        },
+        "title": {
+          "title": "Title",
+          "type": "string"
+        },
+        "text": {
+          "title": "Text",
+          "type": "string"
+        },
+        "warning": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Warning"
+        }
+      },
+      "required": [
+        "url",
+        "title",
+        "text"
+      ],
+      "title": "PageOut",
+      "type": "object"
+    },
+    "timeout": 75,
+    "idempotent": true,
+    "requires_confirmation": null,
+    "untrusted_output": true
+  },
+  {
+    "name": "reports.productivity",
+    "title": "Build a productivity report",
+    "description": "Summarize recent file changes, tasks, events and reminders.",
+    "risk": "read",
+    "input_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "days": {
+          "default": 7,
+          "maximum": 90,
+          "minimum": 1,
+          "title": "Days",
+          "type": "integer"
+        }
+      },
+      "title": "ReportIn",
+      "type": "object"
+    },
+    "output_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "markdown": {
+          "title": "Markdown",
+          "type": "string"
+        },
+        "title": {
+          "title": "Title",
+          "type": "string"
+        },
+        "files_changed": {
+          "title": "Files Changed",
+          "type": "integer"
+        },
+        "tasks_completed": {
+          "title": "Tasks Completed",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "markdown",
+        "title",
+        "files_changed",
+        "tasks_completed"
+      ],
+      "title": "ReportOut",
+      "type": "object"
+    },
+    "timeout": 180,
+    "idempotent": true,
+    "requires_confirmation": null,
+    "untrusted_output": false
+  },
+  {
+    "name": "control.condition",
+    "title": "Check a condition",
+    "description": "Compare two values and choose a branch.",
+    "risk": "read",
+    "input_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "left": {
+          "title": "Left"
+        },
+        "operator": {
+          "enum": [
+            "equals",
+            "not_equals",
+            "greater_than",
+            "less_than",
+            "contains",
+            "is_empty",
+            "is_not_empty"
+          ],
+          "title": "Operator",
+          "type": "string"
+        },
+        "right": {
+          "default": null,
+          "title": "Right"
+        }
+      },
+      "required": [
+        "left",
+        "operator"
+      ],
+      "title": "ConditionIn",
+      "type": "object"
+    },
+    "output_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "result": {
+          "title": "Result",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "result"
+      ],
+      "title": "ConditionOut",
+      "type": "object"
+    },
+    "timeout": 60,
+    "idempotent": true,
+    "requires_confirmation": null,
+    "untrusted_output": false
+  },
+  {
+    "name": "control.approval",
+    "title": "Ask for approval",
+    "description": "Pause until you approve.",
+    "risk": "read",
+    "input_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "message": {
+          "default": "Continue this workflow?",
+          "maxLength": 500,
+          "title": "Message",
+          "type": "string"
+        }
+      },
+      "title": "ApprovalIn",
+      "type": "object"
+    },
+    "output_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "approved": {
+          "title": "Approved",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "approved"
+      ],
+      "title": "ApprovalOut",
+      "type": "object"
+    },
+    "timeout": 60,
+    "idempotent": true,
+    "requires_confirmation": null,
+    "untrusted_output": false
+  },
+  {
+    "name": "control.set_variable",
+    "title": "Set a value",
+    "description": "Store a value for later steps.",
+    "risk": "read",
+    "input_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "value": {
+          "title": "Value"
+        }
+      },
+      "required": [
+        "value"
+      ],
+      "title": "VariableIn",
+      "type": "object"
+    },
+    "output_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "value": {
+          "title": "Value"
+        }
+      },
+      "required": [
+        "value"
+      ],
+      "title": "VariableOut",
+      "type": "object"
+    },
+    "timeout": 60,
+    "idempotent": true,
+    "requires_confirmation": null,
+    "untrusted_output": false
+  }
+]

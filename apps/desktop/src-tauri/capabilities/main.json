@@ -1,0 +1,7 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "main",
+  "description": "The interface may listen to events, pick files and show notifications. It has no file, shell or network plugins.",
+  "windows": ["main"],
+  "permissions": ["core:event:default", "core:webview:default", "dialog:allow-open", "notification:default"]
+}

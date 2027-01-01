@@ -15,7 +15,7 @@ from backend.services import Services
 
 @pytest.fixture
 def home(tmp_path: Path) -> Path:
-    h = tmp_path / "home"
+    h = Path(os.path.realpath(tmp_path)) / "home"  # Windows runners hand out 8.3 short paths
     for n in ("Downloads", "Documents", "Desktop"):
         (h / n).mkdir(parents=True)
     return h
