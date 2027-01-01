@@ -1,8 +1,11 @@
-# Builds the installers. Run it by hand from the Actions tab, or push a tag such as v0.1.0 to also create a draft release.
+# Builds the installers when packaging files change. Run it by hand from the Actions tab, or push a tag such as v0.1.0 to also create a draft release.
 name: Installers
 on:
   workflow_dispatch:
-  push: { tags: ["v*"] }
+  push:
+    tags: ["v*"]
+    branches: [main]
+    paths: [".github/workflows/installers.yml", "apps/desktop/src-tauri/**", "scripts/intentos-backend.spec", "scripts/smoke.py"]
 permissions: { contents: write }
 
 jobs:
