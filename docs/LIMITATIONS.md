@@ -17,7 +17,7 @@
 
 | Criterion | State |
 |---|---|
-| At least ten local automation workflows | Met: all 112 development benchmark tasks pass (18 of them are requests it must refuse), and 6 templates run to completion |
+| At least ten local automation workflows | Met: all 112 development benchmark tasks pass (17 of them are requests it must refuse), and 6 templates run to completion |
 | Prevent unauthorized file access | Met in `tests/security` |
 | Cancellation and recovery | Met in `tests/integration/test_engine.py` |
 | State preserved after a restart | Met, same file |
